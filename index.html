@@ -15,12 +15,35 @@ main,footer{padding:0 var(--pad)}.row{display:flex;align-items:center;justify-co
 @media(max-width:940px){#projects{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb strong{font-size:6vw}}
 @media(max-width:650px){header{padding-block:20px}.logo{font-size:26px;gap:5px}.logo img{width:22px}nav{gap:15px;font-size:13px}nav a:last-child{padding:6px 10px}.hero{height:77svh;min-height:530px;max-height:750px;align-items:end;padding-bottom:44px}.hero>img{object-position:87% 50%}.hero:after{background:linear-gradient(#0009,transparent 26%,#0002 36%,#050607ed)}h1{font-size:clamp(60px,17vw,99px);margin-bottom:18px}.hero p{font-size:15px}.play{margin-top:20px;font-size:16px}.play i{width:45px}.tag{display:none}.row{margin:34px 0 19px;gap:20px}.filters button{padding:6px 12px}.filters{gap:6px}#projects,#about{grid-template-columns:1fr}.thumb strong{font-size:12vw}#projects{gap:27px}#about{margin-top:42px;padding:34px 0}footer{font-size:14px}.calc{padding:15px;font-size:14px;gap:10px}dialog header{padding:9px 14px}#copy{padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+#inquiry{width:min(510px,92vw);border-radius:18px;padding:clamp(20px,5vw,36px);background:#191919;border:1px solid #484848}
+#inquiry h2{font-size:28px;letter-spacing:-.05em;margin:0 40px 16px 0}
+#inquiry p{color:#ccc;font-size:16px;line-height:1.65}
+#inquiry .close{position:absolute;right:15px;top:14px;font-size:28px;width:44px;height:44px;line-height:1}
+#address{display:block;font-weight:bold;letter-spacing:-.035em;font-size:clamp(18px,5.6vw,28px);margin:24px 0 16px;overflow-wrap:anywhere;user-select:all}
+#address:hover{text-decoration:underline}
+.actions{display:flex;gap:10px}
+.actions>*{flex:1;text-align:center;padding:11px 2px;border-radius:30px;font-size:15px;border:1px solid #666;font-weight:bold}
+.actions a{background:#ff643c;color:#111;border-color:transparent}
+.actions>*:hover{color:#111;background:white}
+#inquiry .alt{display:inline-block;color:#ddd;text-decoration:underline;text-underline-offset:4px;margin-top:24px;font-size:14px}
+#inquiry [role=status]{display:block;color:#fac3ac;font-size:14px}
+#inquiry [role=status]:not(:empty){margin-top:14px}
 </style>
-<header><a class="logo" href="#" aria-label="HIBI 처음으로"><img src="mark.svg" alt="">HIBI</a><nav><a href="#work">작업</a><a href="#about">소개</a><a href="#contact">작업 문의</a></nav></header>
+<header><a class="logo" href="#" aria-label="HIBI 처음으로"><img src="mark.svg" alt="">HIBI</a><nav><a href="#work">작업</a><a href="#about">소개</a><a href="#contact" aria-haspopup="dialog">작업 문의</a></nav></header>
 <section class="hero"><img src="run.png" alt="부산의 푸른 해안과 주황색 재킷을 입은 러너를 담은 캠페인 콘셉트" fetchpriority="high"><div><h1>Motion<br>&amp; Design<span>.</span></h1><p>영상 편집 · 브랜드 디자인 · 웹 개발</p><button class="play" onclick="openWork('reel')"><i></i>쇼릴 재생 <small>00:16</small></button></div><button class="tag" onclick="openWork('run')">AFTER DARK　/　BUSAN</button></section>
 <main><section id="work"><div class="row"><h2>Selected Work</h2><div class="filters" aria-label="분야 선택"></div></div><div id="projects"></div></section>
 <section id="about"><h2>About HIBI</h2><div><p>부산에서 영상과 웹을 만드는 HIBI입니다. 짧은 광고에서는 첫 장면과 자막의 리듬을, 웹에서는 사용자가 다음에 할 행동을 먼저 설계합니다.</p><p>이 페이지는 AI 이미지 생성과 코드 기반 제작을 활용한 개인 콘셉트 작업 모음입니다. 촬영 실적이나 고객 납품 사례로 제시하지 않습니다.</p></div></section></main>
-<footer id="contact"><strong>작업 문의</strong><a href="https://kmong.com/@hibi89" target="_blank" rel="noopener">크몽 프로필</a><button id="share" onclick="share(this)">포트폴리오 링크 복사</button></footer>
+<footer><strong><a href="#contact" aria-haspopup="dialog">작업 문의</a></strong><a href="mailto:godls5898@gmail.com">godls5898@gmail.com</a><a href="https://kmong.com/@hibi89" target="_blank" rel="noopener">크몽 프로필</a><button id="share" onclick="share(this)">포트폴리오 링크 복사</button></footer>
 <dialog aria-labelledby="title"><header><h3 id="title"></h3><button aria-label="닫기" onclick="dlg.close()">×</button></header><div id="media"></div><div id="copy"></div></dialog>
-<script src="main.js"></script></html>
+<dialog id="inquiry" aria-labelledby="inquiry-title">
+<button class="close" type="button" aria-label="문의창 닫기" onclick="inquiry.close()">×</button>
+<h2 id="inquiry-title">작업 문의</h2>
+<p>원하시는 작업과 희망 일정을 알려주세요. 참고 자료나 예산이 있다면 함께 보내주세요.</p>
+<a id="address" href="mailto:godls5898@gmail.com">godls5898@gmail.com</a>
+<div class="actions"><a id="write-mail" href="mailto:godls5898@gmail.com">메일 쓰기</a><button type="button" id="copy-mail">주소 복사</button></div>
+<span role="status" id="mail-status"></span>
+<a class="alt" href="https://kmong.com/@hibi89" target="_blank" rel="noopener">크몽에서 문의하기</a>
+</dialog>
+<script src="main.js?v=contact1"></script></html>
 

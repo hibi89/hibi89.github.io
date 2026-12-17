@@ -24,7 +24,18 @@ function openWork(k){
  if(k==='margin'){const c=$('.calc');c.oninput=()=>{const [a,b,t,d]=[...c.querySelectorAll('input')].map(i=>i.valueAsNumber),p=a-b-d-Math.round(a*t/100);$('output').textContent=!Number.isFinite(p)||a<=0||Math.min(b,t,d)<0||t>100?'가격과 수수료를 확인해 주세요':p.toLocaleString('ko-KR')+'원 · '+(p/a*100).toFixed(1)+'%'};c.oninput()}
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;if(location.hash!=='#'+k)history.pushState({work:k},'','#'+k)
 }
-function sync(){const k=location.hash.slice(1);if(ids.includes(k))openWork(k);else if(dlg.open)dlg.close()}
+const inquiry=$('#inquiry'),address=$('#address').textContent;
+$('#write-mail').href='mailto:'+address+'?subject='+encodeURIComponent('[HIBI] 작업 문의')+'&body='+encodeURIComponent('작업 내용\r\n\r\n희망 일정\r\n\r\n참고 자료 및 예산 (선택)\r\n');
+$('#copy-mail').onclick=async()=>{
+ try{await navigator.clipboard.writeText(address);$('#mail-status').textContent='이메일 주소를 복사했어요.'}
+ catch{const range=document.createRange();range.selectNodeContents($('#address'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);$('#mail-status').textContent='위 주소를 선택했어요. 직접 복사해 주세요.'}
+};
+inquiry.onclose=()=>{if(location.hash==='#contact')history.replaceState(null,'',location.pathname+location.search);$('#mail-status').textContent=''};
+inquiry.onclick=e=>{const r=inquiry.getBoundingClientRect();if(e.target===inquiry&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))inquiry.close()};
+function sync(){const k=location.hash.slice(1);
+ if(k==='contact'){if(dlg.open)dlg.close();if(!inquiry.open)inquiry.showModal();return}
+ if(inquiry.open)inquiry.close();
+if(ids.includes(k))openWork(k);else if(dlg.open)dlg.close()}
 dlg.onclose=()=>{$('#media').replaceChildren();if(ids.includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname)};
 dlg.onclick=e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()};
 async function share(btn){const url='https://hibi89.github.io'+(dlg.open?'/'+location.hash:'');try{await navigator.clipboard.writeText(url);btn.textContent='링크 복사 완료';setTimeout(()=>btn.textContent=btn.id?'포트폴리오 링크 복사':'작품 링크 복사',1600)}catch{prompt('링크 복사',url)}}
