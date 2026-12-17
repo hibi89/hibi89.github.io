@@ -1,4 +1,5 @@
 const items={
+layout:['거실의 동선','영상','인테리어 · 정보형 숏폼','layout.jpg','같은 크기의 거실에서 가구 두 개를 옮긴 전후를 30초로 비교했습니다. 가상 평면도, 한글 자막과 모션, 배경음과 효과음을 직접 구성한 개인 작업입니다. 실사 촬영이나 인터뷰 음성을 사용하지 않았습니다.','layout.mp4','00:30'],
 onde:['ONDE','비주얼','향수 캠페인 · 아트 디렉션','onde.png','물의 굴절과 유리병의 선이 이어지도록 제품을 기울였습니다. 옅은 노란 향수와 차가운 물빛의 대비를 활용한 AI 제품 이미지입니다.'],
 pulse:['PULSE','영상','키네틱 타이포그래피 · 사운드','pulse.jpg','120 BPM에 맞춰 글자와 고리의 회전을 설계했습니다. 수식으로 만든 입체 곡선과 직접 합성한 리듬을 2초 단위로 끊어 편집한 모션 실험입니다.','pulse.mp4','00:10'],
 room:['오후의 방','비주얼','인테리어 · 공간 연출','room.png','햇빛이 들어오는 방향을 따라 시선이 창에서 의자로 옮겨가도록 구성한 공간 콘텐츠용 AI 비주얼입니다. 재료의 질감과 오후의 긴 그림자를 중심으로 연출했습니다.'],
@@ -40,4 +41,5 @@ dlg.onclose=()=>{$('#media').replaceChildren();if(ids.includes(location.hash.sli
 dlg.onclick=e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()};
 async function share(btn){const url='https://hibi89.github.io'+(dlg.open?'/'+location.hash:'');try{await navigator.clipboard.writeText(url);btn.textContent='링크 복사 완료';setTimeout(()=>btn.textContent=btn.id?'포트폴리오 링크 복사':'작품 링크 복사',1600)}catch{prompt('링크 복사',url)}}
 window.addEventListener('hashchange',sync);sync()
+
 
