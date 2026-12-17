@@ -1,4 +1,5 @@
 const items={
+linework:['Linework','웹','영문 생산·이익률 대시보드','', '가상 공장의 매출과 원가, 작업 시간을 바꿔 월별 이익률과 시간당 생산량을 확인해 보세요. 브라우저용 시연이며 실제 기업 데이터는 사용하지 않았습니다.'],
 layout:['거실의 동선','영상','인테리어 · 정보형 숏폼','layout.jpg','같은 크기의 거실에서 가구 두 개를 옮긴 전후를 30초로 비교했습니다. 가상 평면도, 한글 자막과 모션, 배경음과 효과음을 직접 구성한 개인 작업입니다. 실사 촬영이나 인터뷰 음성을 사용하지 않았습니다.','layout.mp4','00:30'],
 onde:['ONDE','비주얼','향수 캠페인 · 아트 디렉션','onde.png','물의 굴절과 유리병의 선이 이어지도록 제품을 기울였습니다. 옅은 노란 향수와 차가운 물빛의 대비를 활용한 AI 제품 이미지입니다.'],
 pulse:['PULSE','영상','키네틱 타이포그래피 · 사운드','pulse.jpg','120 BPM에 맞춰 글자와 고리의 회전을 설계했습니다. 수식으로 만든 입체 곡선과 직접 합성한 리듬을 2초 단위로 끊어 편집한 모션 실험입니다.','pulse.mp4','00:10'],
@@ -15,14 +16,14 @@ for(const filter of ['전체','영상','비주얼','웹']){
 }
 for(const key of ids){
  const [title,kind,desc,pic,info,video,duration]=items[key],card=document.createElement('button');card.className='card';card.dataset.key=key;card.hidden=key==='reel';
- const art=pic?'<img loading="lazy" src="'+pic+'" alt="">':key==='order'?'<strong>So Bok<br>Cake</strong>':'<strong>Margin Lab</strong><svg viewBox="0 0 500 220"><path d="M0 207L85 160L176 183L244 121L328 150L500 12" fill="none" stroke="#87bb20" stroke-width="13"/></svg>';
+ const art=key==='linework'?'<strong>Linework</strong><svg viewBox="0 0 500 220"><path fill="#93aaff" d="M10 220V150H70V220 M94 220V95H154V220 M178 220V65H238V220 M262 220V135H322V220 M346 220V75H406V220 M430 220V20H490V220"/></svg>':pic?'<img loading="lazy" src="'+pic+'" alt="">':key==='order'?'<strong>So Bok<br>Cake</strong>':'<strong>Margin Lab</strong><svg viewBox="0 0 500 220"><path d="M0 207L85 160L176 183L244 121L328 150L500 12" fill="none" stroke="#87bb20" stroke-width="13"/></svg>';
  card.innerHTML='<div class="thumb '+key+'">'+art+(video?'<i></i><small>'+duration+'</small>':kind==='웹'?'<small>직접 체험</small>':'')+'</div><b>'+title+'</b><em>'+desc+'</em>';card.onclick=()=>openWork(key);$('#projects').append(card)
 }
 function openWork(k){
  const [title,kind,desc,pic,info,video]=items[k];$('#title').textContent=title;
- $('#media').innerHTML=video?'<video controls playsinline autoplay poster="'+pic+'" src="'+video+'"></video>':pic?'<img src="'+pic+'" alt="'+desc+'">':k==='order'?'<iframe title="소복 주문서" src="cake.html"></iframe>':'<div class="calc">'+['판매가 (원)','원가 (원)','수수료 (%)','배송비 (원)'].map((s,i)=>'<label>'+s+'<input type="number" min="0" step="any" value="'+[32000,12500,5,3000][i]+'"></label>').join('')+'<output aria-live="polite"></output></div>';
+ $('#media').innerHTML=k==='linework'?'<iframe title="Linework" src="linework.html"></iframe>':video?'<video controls playsinline autoplay poster="'+pic+'" src="'+video+'"></video>':pic?'<img src="'+pic+'" alt="'+desc+'">':k==='order'?'<iframe title="소복 주문서" src="cake.html"></iframe>':'<div class="calc">'+['판매가 (원)','원가 (원)','수수료 (%)','배송비 (원)'].map((s,i)=>'<label>'+s+'<input type="number" min="0" step="any" value="'+[32000,12500,5,3000][i]+'"></label>').join('')+'<output aria-live="polite"></output></div>';
  $('#copy').innerHTML='<p>'+info+'</p><button onclick="share(this)">작품 링크 복사</button>';
- if(k==='margin'){const c=$('.calc');c.oninput=()=>{const [a,b,t,d]=[...c.querySelectorAll('input')].map(i=>i.valueAsNumber),p=a-b-d-Math.round(a*t/100);$('output').textContent=!Number.isFinite(p)||a<=0||Math.min(b,t,d)<0||t>100?'가격과 수수료를 확인해 주세요':p.toLocaleString('ko-KR')+'원 · '+(p/a*100).toFixed(1)+'%'};c.oninput()}
+ if(k==='linework')$('#copy').insertAdjacentHTML('beforeend','<a href="linework.html" target="_blank" rel="noopener">전체 화면으로 보기 ↗</a>');if(k==='margin'){const c=$('.calc');c.oninput=()=>{const [a,b,t,d]=[...c.querySelectorAll('input')].map(i=>i.valueAsNumber),p=a-b-d-Math.round(a*t/100);$('output').textContent=!Number.isFinite(p)||a<=0||Math.min(b,t,d)<0||t>100?'가격과 수수료를 확인해 주세요':p.toLocaleString('ko-KR')+'원 · '+(p/a*100).toFixed(1)+'%'};c.oninput()}
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;if(location.hash!=='#'+k)history.pushState({work:k},'','#'+k)
 }
 const inquiry=$('#inquiry'),address=$('#address').textContent;
