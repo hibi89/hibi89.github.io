@@ -1,0 +1,32 @@
+const items={
+onde:['ONDE','비주얼','향수 캠페인 · 아트 디렉션','onde.png','물의 굴절과 유리병의 선이 이어지도록 제품을 기울였습니다. 옅은 노란 향수와 차가운 물빛의 대비를 활용한 AI 제품 이미지입니다.'],
+pulse:['PULSE','영상','키네틱 타이포그래피 · 사운드','pulse.jpg','120 BPM에 맞춰 글자와 고리의 회전을 설계했습니다. 수식으로 만든 입체 곡선과 직접 합성한 리듬을 2초 단위로 끊어 편집한 모션 실험입니다.','pulse.mp4','00:10'],
+room:['오후의 방','비주얼','인테리어 · 공간 연출','room.png','햇빛이 들어오는 방향을 따라 시선이 창에서 의자로 옮겨가도록 구성한 공간 콘텐츠용 AI 비주얼입니다. 재료의 질감과 오후의 긴 그림자를 중심으로 연출했습니다.'],
+cake:['소복 케이크','영상','세로형 광고 · 일러스트 모션','cake.jpg','한 개의 가격에서 두 개의 주문 견적으로 이어지는 무음 숏폼입니다. 제품 일러스트, 가격 자막, 모션을 코드로 만들고 세로 화면에 맞춰 배치했습니다.','sobok-reel.mp4','00:12'],
+margin:['Margin Lab','웹','판매 마진 계산 · 인터랙티브 웹','','판매가에서 원가, 판매 수수료, 배송비를 뺀 단순 기여이익을 계산합니다. 수수료는 원 단위에서 반올림하며 세금과 고정비는 제외합니다. 예시 숫자를 바꿔 보세요.'],
+run:['After Dark','비주얼','스포츠 캠페인 · 키 비주얼','run.png','부산의 밤바다를 배경으로 한 러닝 캠페인 콘셉트입니다. 왼쪽은 제목이 들어갈 공간으로 남기고, 주황색 재킷과 수평 빛줄기로 속도를 표현한 AI 이미지입니다.'],
+order:['소복 주문서','웹','견적 자동화 · 모바일 주문서','','옵션별 금액과 상담 항목을 나눠 표시합니다. 주문 문구를 복사해 볼 수 있고, 실제 결제나 예약은 이루어지지 않습니다.'],
+reel:['HIBI Showreel','영상','영상 편집 · 모션 · 사운드','run.png','세 가지 AI 캠페인 스틸과 두 편의 모션 작업을 한 흐름으로 편집했습니다. 자체 합성한 소리가 포함됩니다.','reel.mp4','00:16']};
+const $=s=>document.querySelector(s),dlg=$('dialog'),ids=Object.keys(items);
+for(const filter of ['전체','영상','비주얼','웹']){
+ let btn=document.createElement('button');btn.textContent=filter;btn.setAttribute('aria-pressed',filter==='전체');
+ btn.onclick=()=>{for(const b of $('.filters').children)b.setAttribute('aria-pressed',b===btn);for(const c of $('#projects').children)c.hidden=filter==='전체'?c.dataset.key==='reel':items[c.dataset.key][1]!==filter};$('.filters').append(btn)
+}
+for(const key of ids){
+ const [title,kind,desc,pic,info,video,duration]=items[key],card=document.createElement('button');card.className='card';card.dataset.key=key;card.hidden=key==='reel';
+ const art=pic?'<img loading="lazy" src="'+pic+'" alt="">':key==='order'?'<strong>So Bok<br>Cake</strong>':'<strong>Margin Lab</strong><svg viewBox="0 0 500 220"><path d="M0 207L85 160L176 183L244 121L328 150L500 12" fill="none" stroke="#87bb20" stroke-width="13"/></svg>';
+ card.innerHTML='<div class="thumb '+key+'">'+art+(video?'<i></i><small>'+duration+'</small>':kind==='웹'?'<small>직접 체험</small>':'')+'</div><b>'+title+'</b><em>'+desc+'</em>';card.onclick=()=>openWork(key);$('#projects').append(card)
+}
+function openWork(k){
+ const [title,kind,desc,pic,info,video]=items[k];$('#title').textContent=title;
+ $('#media').innerHTML=video?'<video controls playsinline autoplay poster="'+pic+'" src="'+video+'"></video>':pic?'<img src="'+pic+'" alt="'+desc+'">':k==='order'?'<iframe title="소복 주문서" src="cake.html"></iframe>':'<div class="calc">'+['판매가 (원)','원가 (원)','수수료 (%)','배송비 (원)'].map((s,i)=>'<label>'+s+'<input type="number" min="0" step="any" value="'+[32000,12500,5,3000][i]+'"></label>').join('')+'<output aria-live="polite"></output></div>';
+ $('#copy').innerHTML='<p>'+info+'</p><button onclick="share(this)">작품 링크 복사</button>';
+ if(k==='margin'){const c=$('.calc');c.oninput=()=>{const [a,b,t,d]=[...c.querySelectorAll('input')].map(i=>i.valueAsNumber),p=a-b-d-Math.round(a*t/100);$('output').textContent=!Number.isFinite(p)||a<=0||Math.min(b,t,d)<0||t>100?'가격과 수수료를 확인해 주세요':p.toLocaleString('ko-KR')+'원 · '+(p/a*100).toFixed(1)+'%'};c.oninput()}
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;if(location.hash!=='#'+k)history.pushState({work:k},'','#'+k)
+}
+function sync(){const k=location.hash.slice(1);if(ids.includes(k))openWork(k);else if(dlg.open)dlg.close()}
+dlg.onclose=()=>{$('#media').replaceChildren();if(ids.includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname)};
+dlg.onclick=e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()};
+async function share(btn){const url='https://hibi89.github.io'+(dlg.open?'/'+location.hash:'');try{await navigator.clipboard.writeText(url);btn.textContent='링크 복사 완료';setTimeout(()=>btn.textContent=btn.id?'포트폴리오 링크 복사':'작품 링크 복사',1600)}catch{prompt('링크 복사',url)}}
+window.addEventListener('hashchange',sync);sync()
+
