@@ -45,3 +45,5 @@ dialog{padding:0;width:min(980px,94vw);max-height:92dvh;border:1px solid var(--l
 @media(max-width:940px){.tools{gap:6px}#mPlay span{display:none}#mPlay{font-size:18px}nav{left:43%}}
 @media(max-width:700px){.tools{gap:2px}#mPlay{padding-left:8px}#mMenu{width:24px}#mPanel{right:-98px}nav a{display:none}}
 @media(max-width:365px){.logo{font-size:22px}.logo img{width:17px}.pill{padding:9px}.pill span{display:none}}
+
+.thumb.ax-factory{background:#100f0d}.thumb.ax-factory img,.card:hover .thumb.ax-factory img{object-fit:contain;transform:none}
