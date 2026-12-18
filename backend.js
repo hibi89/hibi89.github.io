@@ -38,13 +38,40 @@ skin(light);$('#theme').onclick=()=>skin(!document.documentElement.classList.con
 if(en){
  document.title='HIBI — Backend Engineering'
  document.querySelectorAll('nav a').forEach((a,i)=>a.textContent=['Design','Backend','Projects','Demo'][i])
- $('nav a:nth-child(2)').href='?lang=en';$('#lang').textContent='KO';$('#ask').textContent='Get in touch'
+ $('nav a:nth-child(2)').href='?lang=en';$('#lang').textContent='EN';$('#ask').textContent='Get in touch'
  $('#inquiry-title').textContent='Project inquiry';$('#inquiry p').textContent='Tell me about your current workflow, the change you need and your timeline.'
  $('#copy-mail').textContent='Copy email';$('#write-mail').textContent='Write email';$('.alt').textContent='Contact on Kmong';$('.close').ariaLabel='Close'
 }
-$('#lang').onclick=()=>{const active=document.querySelector('details[open]:not([hidden])')
- const hash=location.hash==='#cases'&&active?'#'+active.id:location.hash
- location.href=location.pathname+(en?'':'?lang=en')+hash}
+const langButton=$('#lang'),languages=$('#languages'),langBox=$('.language')
+langButton.setAttribute('aria-label',t('언어 선택 · 한국어','Select language · English'))
+const options=[...languages.querySelectorAll('a')]
+options[en?1:0].setAttribute('aria-current','true')
+function languageMenu(open){
+ languages.hidden=!open
+ langButton.setAttribute('aria-expanded',String(open))
+}
+langButton.onclick=()=>languageMenu(languages.hidden)
+langBox.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){languageMenu(false);langButton.focus()}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  e.preventDefault()
+  languageMenu(true)
+  const i=options.indexOf(document.activeElement)
+  options[i<0?(e.key==='ArrowDown'?0:1):1-i].focus({preventScroll:true})
+ }
+})
+document.addEventListener('click',e=>{if(!langBox.contains(e.target))languageMenu(false)})
+langBox.addEventListener('focusout',e=>{if(!langBox.contains(e.relatedTarget))languageMenu(false)})
+options.forEach(a=>a.addEventListener('click',e=>{
+ languageMenu(false)
+ if(a.hasAttribute('aria-current')){
+  e.preventDefault()
+  history.replaceState(null,'',a.href)
+  window.scrollTo({top:0,behavior:'instant'})
+  langButton.focus({preventScroll:true})
+ }
+}))
+window.addEventListener('pageshow',()=>languageMenu(false))
 $('#tagline').textContent=t('반복 업무를 자동화하고, 여러 곳에 흩어진 데이터를 연결합니다. 실제 구현한 다섯 가지 사례를 살펴보세요.','I build APIs, automated workflows and data tools. Explore five projects, how they work and what I tested.')
 $('#homeB').textContent=t('영상·디자인 보기','Motion & design')
 $('#workWith').textContent=t('백엔드 개발 문의','Discuss a project')
