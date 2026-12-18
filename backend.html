@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIBI Backend — API · 업무 자동화 · 데이터 처리</title>
+<meta name="description" content="HIBI 백엔드 개발 포트폴리오. 중복 요청 처리, 계정별 데이터 분리, 문서·음성 자동화 구현 사례와 검증 범위를 살펴보세요.">
+<meta property="og:title" content="HIBI — Backend Engineering"><meta property="og:image" content="https://hibi89.github.io/backend-cover.jpg">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css?v=4"><link rel="stylesheet" href="backend.css"></head>
+<body><header class="top"><a class="logo" href="./"><img src="mark.svg" alt="">HIBI</a>
+<nav><a class="domain" href="./">영상·디자인</a><a class="domain" aria-current="page" href="backend.html">백엔드</a><a href="#cases">사례</a><a href="#lab">데모</a></nav>
+<div class="tools"><button id="lang">EN</button><button id="theme"></button><button class="pill" id="ask">작업 문의 <span>↗</span></button></div></header>
+<main><section class="intro"><div class="art" aria-hidden="true"></div><div class="leadB"><div class="eyebrow"><b></b> HIBI / ENGINEERING</div>
+<h1>Backend<br>Systems<span>.</span></h1>
+<p id="tagline"></p><div class="buttons"><a class="pill" href="#cases" id="browse"></a><button class="outline" id="shareB"></button></div></div></section>
+<section id="cases"><div class="row"><h2>Selected Projects<sup>05</sup></h2><div class="filters" id="categories"></div></div><div id="list"></div></section>
+<section id="lab"><div><div class="eyebrow"><b></b> WEBHOOK LAB</div><h2 id="demoTitle"></h2><p id="demoIntro"></p><div id="modes"></div></div><div class="terminal"><div class="endpoint"><b>POST</b> /webhook/reliability-lab/process</div><pre id="payload"></pre><div id="response" aria-live="polite"></div><p id="explain"></p></div></section></main>
+<footer><strong><a href="#contact" id="workWith"></a></strong><a href="mailto:godls5898@gmail.com">godls5898@gmail.com</a><a href="./" id="homeB"></a></footer>
+<div id="message" role="status"></div><dialog id="inquiry" aria-labelledby="inquiry-title">
+<button class="close" type="button" aria-label="문의창 닫기" onclick="inquiry.close()">×</button>
+<h2 id="inquiry-title">작업 문의</h2>
+<p>원하시는 작업과 희망 일정을 알려주세요. 참고 자료나 예산이 있다면 함께 보내주세요.</p>
+<a id="address" href="mailto:godls5898@gmail.com">godls5898@gmail.com</a>
+<div class="actions"><a id="write-mail" href="mailto:godls5898@gmail.com">메일 쓰기</a><button type="button" id="copy-mail">주소 복사</button></div>
+<span role="status" id="mail-status"></span>
+<a class="alt" href="https://kmong.com/@hibi89" target="_blank" rel="noopener">크몽에서 문의하기</a>
+</dialog>
+<script src="backend.js"></script></body></html>

@@ -3,11 +3,11 @@
 <meta name="description" content="HIBI의 영상 편집, 모션 그래픽, 브랜드 비주얼과 웹 작업 모음. 16초 쇼릴과 인터랙티브 데모를 살펴보세요.">
 <meta property="og:image" content="https://hibi89.github.io/run.png"><meta property="og:title" content="HIBI — Motion & Design"><meta property="og:description" content="영상부터 웹까지, 16초 쇼릴과 작업 모음"><meta name="theme-color" content="#101113">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="studio.css?v=3">
+<link rel="stylesheet" href="studio.css?v=4">
 <body>
 <a href="#work" class="skip">작업 목록으로 이동</a>
 <header class="top"><a class="logo" href="#" aria-label="HIBI 처음으로"><img src="mark.svg" alt="">HIBI</a>
-<nav><a href="#work">작업</a><a href="#about">소개</a><button onclick="openWork('reel')"><i></i>쇼릴</button></nav>
+<nav><a class="domain" aria-current="page" href="#work">영상·디자인</a><a class="domain" href="backend.html">백엔드</a><a href="#about">소개</a><button onclick="openWork('reel')"><i></i>쇼릴</button></nav>
 <div class="tools"><div class="music"><button id="mPlay" aria-pressed="false" aria-label="배경음악 재생">♫ <span>Music</span></button><button id="mMenu" aria-expanded="false" aria-label="곡 선택 및 음량" aria-controls="mPanel">⌄</button>
 <div id="mPanel" hidden><label>배경음악<select id="track"><option value="current">Current · 라운지</option><option value="glade">Glade · 피아노</option><option value="dusk">Dusk · 그루브</option></select></label><label>음량<input type="range" id="vol" min="0" max="100" value="32"></label><div role="status" id="mStatus">재생 버튼을 눌러 주세요.</div></div></div>
 <button id="theme"  aria-label="밝은 테마로 변경"></button><a href="#contact" class="pill" aria-haspopup="dialog">작업 문의 <span>↗</span></a></div></header>

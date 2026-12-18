@@ -47,3 +47,8 @@ dialog{padding:0;width:min(980px,94vw);max-height:92dvh;border:1px solid var(--l
 @media(max-width:365px){.logo{font-size:22px}.logo img{width:17px}.pill{padding:9px}.pill span{display:none}}
 
 .thumb.ax-factory{background:#100f0d}.thumb.ax-factory img,.card:hover .thumb.ax-factory img{object-fit:contain;transform:none}
+
+.top nav{gap:24px}.top nav .domain{display:block;white-space:nowrap}.domain[aria-current]{position:relative}.domain[aria-current]:after{content:"";height:2px;background:var(--lime);position:absolute;bottom:-7px;left:0;right:0}.light .domain[aria-current]:after{background:#548400}
+@media(max-width:1070px){.top nav{gap:16px;left:43%}.top nav a[href="#about"]{display:none}}
+@media(max-width:800px){.top{height:auto;min-height:104px;display:grid;grid-template-columns:1fr auto;grid-template-rows:60px 44px}.top nav{position:static;transform:none;grid-column:1/-1;grid-row:2;width:100%;justify-content:space-between;gap:10px;font-size:14px}.top nav a[href="#about"]{display:block}.domain[aria-current]:after{bottom:-6px}.tools{justify-self:end}.top .logo{justify-self:start}}
+@media(max-width:365px){.top nav{font-size:13px}}
