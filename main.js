@@ -1,4 +1,5 @@
 const items={
+moru:['MORU Forest Oil','영상','3D 제품 광고 · 화장품 · 무음','moru.webp','숲의 고요함을 한 방울에 담는다는 콘셉트로 만든 가상 브랜드의 10초 무음 광고입니다. 병과 뚜껑을 3D로 모델링하고, 유리 표면에 비치는 빛과 카메라 움직임에 맞춰 로고와 문구가 드러나도록 연출했습니다.','moru.mp4','00:10'],
 'onde-tide':['ONDE 〈잔향〉','영상','향수 광고 · 세로형 숏폼','onde-tide.jpg','“파도는 사라져도 향은 남는다.” 가상의 향수 브랜드 ONDE를 위한 12초 콘셉트 광고입니다. AI로 만든 제품 이미지 두 장에 수중 기포와 유리 위 빛의 움직임을 더했습니다. 직접 만든 음악과 물방울 소리에 맞춰 편집하고, 마지막 컷을 첫 장면에 이어 반복 재생을 고려했습니다.','onde-tide.mp4','00:12'],
 shortstudio:['HIBI Short Studio','영상','상품표로 만드는 세로 광고 · Windows','shortstudio.jpg','상품표 3행과 사진 3장을 Windows 프로그램으로 각각 6초 영상으로 변환했습니다. 첫 장면은 소개 문구, 두 번째 장면은 가격과 안내입니다. 세 결과물을 이어 붙이고 배경음을 연결한 시연으로, 가상 상품과 AI 기획 이미지를 사용했습니다.','shortstudio.mp4','00:18'],
 linework:['Linework','웹','영문 생산·이익률 대시보드','', '가상 공장의 매출과 원가, 작업 시간을 바꿔 월별 이익률과 시간당 생산량을 확인해 보세요. 브라우저용 시연이며 실제 기업 데이터는 사용하지 않았습니다.'],
@@ -12,7 +13,7 @@ run:['After Dark','비주얼','스포츠 캠페인 · 키 비주얼','run.webp',
 order:['소복 주문서','웹','견적 자동화 · 모바일 주문서','','옵션별 금액과 상담 항목을 나눠 표시합니다. 주문 문구를 복사해 볼 수 있고, 실제 결제나 예약은 이루어지지 않습니다.'],
 reel:['HIBI Showreel','영상','영상 편집 · 모션 · 사운드','run.webp','세 가지 AI 캠페인 스틸과 두 편의 모션 작업을 한 흐름으로 편집했습니다. 자체 합성한 소리가 포함됩니다.','reel.mp4','00:16']};
 
-const $=s=>document.querySelector(s),dlg=$('dialog'),ids=['onde-tide','pulse','room','linework','cake','run','onde','layout','margin','shortstudio','order','reel'];
+const $=s=>document.querySelector(s),dlg=$('dialog'),ids=['moru','onde-tide','pulse','room','linework','cake','run','onde','layout','margin','shortstudio','order','reel'];
 const theme=$('#theme');
 function skin(light){
  document.documentElement.classList.toggle('light',light)

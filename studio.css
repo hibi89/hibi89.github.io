@@ -32,3 +32,5 @@ dialog{padding:0;width:min(980px,94vw);max-height:92dvh;border:1px solid var(--l
 .thumb.margin{display:grid;place-items:center;background:#24262b}.thumb.margin img{object-fit:contain;width:90%;height:auto}.thumb.reel:before{content:'SHOWREEL';position:absolute;inset:0;background:#04080c66;display:grid;place-items:center;font:bold italic clamp(24px,4vw,94px) Arial;letter-spacing:-.05em;color:white;z-index:1}.thumb small{z-index:2}
 @media(max-width:700px){.thumb.reel:before{font-size:10vw}}
 @media(min-width:701px) and (max-width:950px){.thumb.reel:before{font-size:6vw}}
+
+.thumb.moru{background:#061511}.thumb.moru img{object-fit:contain}.thumb.moru:hover img{transform:none}
