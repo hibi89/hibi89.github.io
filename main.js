@@ -50,7 +50,29 @@ for(const key of ids){
  card.innerHTML='<div class="thumb '+key+'"><img loading="lazy" src="'+(pic||key+'.webp')+'" alt="">'+(video?'<small><i></i>'+duration+'</small>':kind==='웹'?'<small>직접 체험 ↗</small>':'')+'</div><b>'+title+'</b><em>'+desc+'</em>'
  card.onclick=()=>openWork(key);$('#projects').append(card)
 }
+const bg=new Audio(),play=$('#mPlay'),menu=$('#mMenu'),panel=$('#mPanel'),track=$('#track'),vol=$('#vol')
+let wanted=false,blocked=false
+bg.loop=true;bg.preload='none';bg.volume=.32
+function music(){
+ const running=wanted&&!blocked
+ play.setAttribute('aria-pressed',running)
+ play.setAttribute('aria-label',running?'배경음악 일시정지':'배경음악 재생')
+ play.innerHTML=(running?'Ⅱ':'♫')+' <span>'+(running?track.selectedOptions[0].text.split(' ')[0]:'Music')+'</span>'
+ $('#mStatus').textContent=running?'한 곡 반복 재생 중':'재생 버튼을 눌러 주세요.'
+ if(!running){bg.pause();return}
+ if(!bg.getAttribute('src'))bg.src=track.value+'.mp3'
+ bg.play().catch(err=>{if(err.name!=='AbortError'&&wanted&&!blocked){wanted=false;music();$('#mStatus').textContent='재생 버튼을 다시 눌러 주세요.'}})
+}
+play.onclick=()=>{wanted=!wanted;music()}
+function options(show){panel.hidden=!show;menu.setAttribute('aria-expanded',show)}
+menu.onclick=()=>options(panel.hidden)
+document.addEventListener('click',e=>{if(!e.target.closest('.music'))options(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){options(false);menu.focus()}})
+track.onchange=()=>{bg.src=track.value+'.mp3';music()}
+vol.oninput=()=>bg.volume=Number(vol.value)/100
 function openWork(k){
+ blocked=Boolean(items[k][5]);music()
+
  const [title,kind,desc,pic,info,video]=items[k];$('#title').textContent=title;dlg.dataset.kind=kind;
  $('#media').innerHTML=k==='linework'?'<iframe title="Linework" src="linework.html"></iframe>':video?'<video controls playsinline muted poster="'+pic+'" src="'+video+'"></video>':pic?'<img src="'+pic+'" alt="'+desc+'">':k==='order'?'<iframe title="소복 주문서" src="cake.html"></iframe>':'<div class="calc">'+['판매가 (원)','원가 (원)','수수료 (%)','배송비 (원)'].map((s,i)=>'<label>'+s+'<input type="number" min="0" step="any" value="'+[32000,12500,5,3000][i]+'"></label>').join('')+'<output aria-live="polite"></output></div>';
  $('#copy').innerHTML='<p>'+info+'</p><a href="#contact">이런 작업 문의하기 ↗</a><button onclick="share(this)">작품 링크 복사</button>';
@@ -69,7 +91,7 @@ function sync(){const k=location.hash.slice(1);
  if(k==='contact'){if(dlg.open)dlg.close();if(!inquiry.open)inquiry.showModal();return}
  if(inquiry.open)inquiry.close();
 if(ids.includes(k))openWork(k);else if(dlg.open)dlg.close()}
-dlg.onclose=()=>{if(dlg.open)return;$('#media').replaceChildren();if(ids.includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname)};
+dlg.onclose=()=>{if(dlg.open)return;$('#media').replaceChildren();blocked=false;music();if(ids.includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname)};
 dlg.onclick=e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()};
 async function share(btn){const url='https://hibi89.github.io'+(dlg.open?'/'+location.hash:'');try{await navigator.clipboard.writeText(url);btn.textContent='링크 복사 완료';setTimeout(()=>btn.textContent=btn.id?'포트폴리오 링크 복사':'작품 링크 복사',1600)}catch{prompt('링크 복사',url)}}
 window.addEventListener('hashchange',sync);sync()
