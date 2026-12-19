@@ -104,3 +104,15 @@
 @media(min-width:801px){.pair article{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.mock{align-self:stretch;margin-top:0}.consult{justify-self:start}}
 @media(max-width:800px){.intro{min-height:calc(100svh - var(--header-h,104px));justify-content:center}.intro .art{height:clamp(230px,42svh,380px)}}
 .minihead{justify-content:flex-start}
+
+.pair article:nth-child(3){--accent:#c5b1ff}
+.pair article:nth-child(4){--accent:#78e5b2}
+.light .pair article:nth-child(3) .minihead{color:#61439a}
+.rag .quote{background:#282339}
+.answer{line-height:1.7;font-size:1.07em}
+.answer b,.sourceDoc b{color:var(--accent)}
+.sourceDoc,.axis{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#bcc5c6}
+.sourceDoc{font-size:.93em;border-top:1px solid #303839;padding-top:16px}
+.candles svg{display:block;width:100%;height:clamp(105px,9vw,145px)}
+.axis{font:13px monospace}
+@media(max-width:480px){.axis{font-size:11px}.sourceDoc{padding-top:12px}.answer{font-size:15px}}

@@ -88,17 +88,25 @@ const historyRows=[
  ['2026.12',t('순매출 대시보드','Net sales dashboard'),t('업무 도구 제작','Reporting tool'),
   t('거래 CSV를 읽어 채널별 순매출과 환불 내역을 정리합니다. 가상 거래 264건으로 필터와 집계 과정을 시연했습니다.','Built a CSV dashboard for revenue and refunds by channel. The demo uses 264 fictional transactions.'),
   [[t('시연 0:40','Demo 0:40'),'./#sales']]],
+ ['2026.11',t('코인 캔들 수집기','Crypto candle collector'),t('데이터 수집 도구 · 개발 검증','Data collection · Development tests'),
+  t('업비트와 빗썸의 비트코인 원화 거래 데이터를 SQLite에 저장하고 CSV로 내보내는 도구를 만들었습니다. 두 거래소에서 소량 수집과 증분 저장을 확인했습니다.','Built a tool to save KRW-BTC candles from Upbit and Bithumb to SQLite and export CSV files. Verified small batches and incremental updates on both exchanges.'),
+  [],false,'Windows Server 2022 · CI ✓'],
  ['2026.10',t('공백상권','Gongbaek Sanggwon'),t('공공데이터 분석','Public data analysis'),
   t('반경 1~5km 안의 점포 분포를 247개 업종별로 비교하고 Python과 n8n으로 PDF·엑셀 보고서를 만드는 과정을 자동화했습니다.','Automated PDF and Excel reports with Python and n8n to compare 247 business categories within a 1–5 km radius.'),
   [],true]
 ]
-for(const [date,title,type,summary,links,cover] of historyRows){
+for(const [date,title,type,summary,links,cover,status] of historyRows){
  const row=document.createElement('li')
  row.innerHTML='<time datetime="'+date.replace('.','-')+'">'+date+'</time><div><small>'+type+'</small><h3>'+title+'</h3><p>'+summary+'</p></div><div class="visit"></div>'
  for(const [label,href] of links){
   const a=document.createElement('a')
   Object.assign(a,{href,target:'_blank',rel:'noopener',textContent:label+' ↗'})
   row.lastChild.append(a)
+ }
+ if(status){
+  const badge=document.createElement('small')
+  badge.textContent=status
+  row.lastChild.append(badge)
  }
  if(cover){
   const btn=document.createElement('button')
