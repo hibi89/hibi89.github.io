@@ -63,3 +63,4 @@ dialog{padding:0;width:min(980px,94vw);max-height:92dvh;border:1px solid var(--l
 #crystal-toggle:hover,#crystal-toggle:focus-visible{border-color:currentColor;background:#081421}
 @media(max-width:600px){#crystal-toggle{top:13px}}
 @media print{#crystal-toggle,#crystals{display:none}}
+@media(min-width:941px) and (max-width:1180px){.top:has(.music) nav{left:43%;gap:16px}.top:has(.music) nav a[href="#about"]{display:none}}
