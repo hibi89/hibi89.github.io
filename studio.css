@@ -64,3 +64,38 @@ dialog{padding:0;width:min(980px,94vw);max-height:92dvh;border:1px solid var(--l
 @media(max-width:600px){#crystal-toggle{top:13px}}
 @media print{#crystal-toggle,#crystals{display:none}}
 @media(min-width:941px) and (max-width:1180px){.top:has(.music) nav{left:43%;gap:16px}.top:has(.music) nav a[href="#about"]{display:none}}
+
+/* Keep the four primary destinations visible alongside media controls. */
+.top nav .global-service{white-space:nowrap}
+.top nav .global-service::after{content:"↗";font-size:.87em;margin-left:.28em;color:var(--lime)}
+.light .top nav .global-service::after{color:#497408}
+.top nav .global-service:hover{text-decoration:underline;text-underline-offset:5px}
+@media(min-width:801px) and (max-width:1260px){
+ .top:has(.music) nav{position:static;transform:none;gap:clamp(12px,1.55vw,20px);font-size:14px}
+ .top:has(.music) nav a[href="#about"]{display:none}
+ .top:has(.language) nav{position:static;transform:none}
+}
+@media(max-width:800px){
+ .top:has(.music) nav{left:auto;gap:8px}
+ .top nav a,.top nav button{white-space:nowrap}
+}
+@media(max-width:540px){
+ .top:has(.music) nav a[href="#about"]{display:none}
+ .top:has(.music) nav{font-size:clamp(12px,3.35vw,14px);gap:4px}
+ .top:has(.music) nav button{gap:4px}
+ .top:has(.music) nav button i{display:none}
+}
+@media(max-width:380px){
+ .top nav .global-service::after{display:none}
+ .top:has(.music) nav{letter-spacing:-.04em}
+}
+@media(min-width:801px) and (max-width:1400px){
+ .top:has(.music) nav{position:static;transform:none;gap:16px;font-size:14px}
+}
+@media(min-width:801px) and (max-width:1030px){
+ .top:has(.music){height:auto;display:grid;grid-template-columns:1fr auto;grid-template-rows:60px 44px}
+ .top:has(.music) nav{grid-column:1/-1;grid-row:2;width:100%;justify-content:space-between}
+ .top:has(.music) nav a[href="#about"]{display:block}
+ .top:has(.music) .tools{justify-self:end}
+}
+.top nav .domain,.top .pill{white-space:nowrap}

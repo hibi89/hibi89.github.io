@@ -7,8 +7,7 @@ let light=false;try{light=localStorage.getItem('hibi-light')==='1'}catch{}
 skin(light);$('#theme').onclick=()=>skin(!document.documentElement.classList.contains('light'))
 if(en){
  document.title='HIBI — AX Engineer'
- document.querySelectorAll('nav a').forEach((a,i)=>a.textContent=['Design','AX Engineer','History'][i])
- $('nav a:nth-child(2)').href='?lang=en';$('#lang').textContent='EN';$('#ask').textContent='Get in touch'
+ $('nav a[aria-current]').href='?lang=en';$('#lang').textContent='EN';$('#ask').textContent='Get in touch'
  $('#inquiry-title').textContent='Project inquiry';$('#inquiry p').textContent='Tell me what tools you use, what you repeat and the output you need. Please remove personal data from samples.'
  $('#copy-mail').textContent='Copy email';$('.alt').textContent='Contact on Kmong';$('.close').ariaLabel='Close'
 }
