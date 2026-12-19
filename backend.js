@@ -44,8 +44,6 @@ options.forEach(a=>a.addEventListener('click',e=>{
 window.addEventListener('pageshow',()=>languageMenu(false))
 if(en){
  document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en)
- $('.ledger').ariaLabel='Net sales after refunds, using sample data'
- $('.inbox').ariaLabel='Sample AI extraction of order details from a customer inquiry'
 }
 $('#homeB').textContent=t('영상·디자인 보기','Motion & design')
 $('#workWith').textContent=t('업무 자동화 문의','Discuss your workflow')
@@ -142,3 +140,8 @@ for(let j=3;j>=0;j--){
 art.innerHTML='<svg viewBox="0 0 750 550" fill="none"><defs><linearGradient id="top" x2=".85" y2="1"><stop stop-color="#779778"/><stop offset=".42" stop-color="#263f34"/><stop offset=".8" stop-color="#0c1515"/><stop offset="1" stop-color="#355139"/></linearGradient><linearGradient id="side"><stop stop-color="#395746"/><stop offset=".46" stop-color="#14201b"/><stop offset=".5" stop-color="#34493c"/><stop offset=".55" stop-color="#0a130e"/><stop offset="1" stop-color="#283b2a"/></linearGradient><linearGradient id="hi"><stop stop-color="#74b011"/><stop offset=".5" stop-color="#e2ff8a"/><stop offset="1" stop-color="#91ea1f"/></linearGradient><pattern id="net" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" stroke="#c7f4c4" opacity=".26"/></pattern><filter id="blur"><feGaussianBlur stdDeviation="23"/></filter></defs><g stroke="#91bb83" opacity=".35">'+wires+'</g><ellipse cx="375" cy="308" rx="210" ry="94" fill="#a2ff20" opacity=".28" filter="url(#blur)"/>'+plates+'<g transform="translate(375 190) scale(1 .52) rotate(-30)" stroke="#c4fe43" stroke-width="23"><path d="M0 -74V74M-74 0H74M-52 -52L52 52M-52 52L52 -52"/></g></svg>'
 
 deep()
+
+const header=document.querySelector('.top')
+function headerSize(){document.documentElement.style.setProperty('--header-h',header.offsetHeight+'px')}
+headerSize()
+new ResizeObserver(headerSize).observe(header)

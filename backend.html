@@ -2,34 +2,43 @@
 <title>HIBI AX Engineer — AI · 업무 자동화 · 데이터 통합</title>
 <meta name="description" content="판매처별 주문 집계부터 고객 문의와 견적 초안 작성까지, 반복 업무에 맞춰 자동화 도구를 만듭니다.">
 <meta property="og:title" content="HIBI — AX Engineer"><meta property="og:image" content="https://hibi89.github.io/backend-cover.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css?v=8"><link rel="stylesheet" href="backend.css?v=ax2"></head>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css?v=8"><link rel="stylesheet" href="backend.css?v=ax4"></head>
 <body><header class="top"><a class="logo" href="./"><img src="mark.svg" alt="">HIBI</a>
 <nav><a class="domain" href="./">영상·디자인</a><a class="domain" aria-current="page" href="backend.html">AX Engineer</a><a href="#history">히스토리</a></nav>
 <div class="tools"><div class="language"><button id="lang" type="button" aria-expanded="false" aria-controls="languages" aria-label="언어 선택 · 한국어">한국어</button><div id="languages" hidden><a href="backend.html" lang="ko" hreflang="ko">한국어</a><a href="backend.html?lang=en" lang="en" hreflang="en">English</a></div></div><button id="theme"></button><button class="pill" id="ask">작업 문의 <span>↗</span></button></div></header>
 <main><section class="intro"><div class="art" aria-hidden="true"></div><div class="leadB"><div class="eyebrow"><b></b> HIBI / AUTOMATION</div>
 <h1>AX<br>Engineer<span>.</span></h1>
-<p id="tagline" data-en="AI, workflow automation and data integration. I connect the tools you use to handle repetitive tasks."><strong>AI · 업무 자동화 · 데이터 통합 전문 개발</strong><br>매일 복사하고 옮겨 적는 일부터 줄여 드립니다.</p><div class="buttons"><a class="pill" href="#history" id="browse" data-en="View history">히스토리 보기</a><button class="outline" id="shareB"></button></div></div></section>
-<section class="services" aria-labelledby="serviceTitle">
+<p id="tagline" data-en="AI, workflow automation and data integration. I connect the tools you use to handle repetitive tasks."><strong>AI · 업무 자동화 · 데이터 통합 전문 개발</strong><br>매일 복사하고 옮겨 적는 일부터 줄여 드립니다.</p><div class="buttons"><a class="pill" href="#history" id="browse" data-en="View history">히스토리 보기</a><button class="outline" id="shareB"></button></div></div><a class="down" href="#services" data-en="Services ↓">업무 분야 ↓</a></section>
+<section id="services" class="services" aria-labelledby="serviceTitle">
 <div class="section-label"><h2 id="serviceTitle" data-en="What I build">이런 일을 맡길 수 있어요</h2>
-<p data-en="Illustrative screens with fictional data">가상 데이터로 구성한 화면 예시입니다.</p></div>
+<p data-en="Both previews use fictional data.">아래 두 화면은 가상 데이터를 사용한 예시입니다.</p></div>
 <div class="pair">
 <article>
-<div class="mock ledger" role="img" aria-label="매출에서 환불을 뺀 순매출 예시">
-<div class="minihead"><span>01 / DATA</span><span data-en="Sample">예시</span></div>
-<div class="window"><div class="metric"><div><span data-en="Net sales">순매출</span><strong>₩ 13,945,500</strong></div>
-<svg viewBox="0 0 150 64" aria-hidden="true"><path stroke="currentColor" stroke-width="12" d="M8 62V44 M30 62V35 M52 62V41 M74 62V23 M96 62V32 M118 62V18" opacity=".48"/><path stroke="currentColor" stroke-width="12" d="M140 62V4"/></svg></div>
-<div class="line"><span data-en="Gross sales">매출</span><b>₩ 14,709,600</b></div><div class="line"><span data-en="Refunds">환불</span><b>− ₩ 764,100</b></div></div></div>
-<h3 data-en="Combine orders and refunds in one report">여러 판매처의 주문과 환불을 한 장으로</h3>
-<p data-en="I map columns from your Excel or CSV files, flag duplicate orders and build a report showing net sales by channel.">판매처마다 다른 엑셀·CSV 열 이름을 맞추고 중복 주문을 표시해요. 채널별로 매출에서 환불을 뺀 금액을 한눈에 볼 수 있는 집계표를 만듭니다.</p>
+<div class="minihead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>01 &nbsp; DATA INTEGRATION</div>
+<h3 data-en="Sales across channels">판매처별 순매출 집계</h3>
+<p data-en="Combine order files from multiple stores, flag duplicate orders and deduct refunds to see net sales by channel.">판매처마다 다른 주문 파일을 합치고 중복 주문을 표시해요. 환불을 뺀 금액을 채널별로 확인할 수 있어요.</p>
+<div class="mock ledger">
+<div class="cap"><b data-en="Net sales">순매출</b><span data-en="3 channels · 264 orders">판매처 3곳 · 거래 264건</span></div>
+<strong>13,945,500<small data-en=" KRW">원</small></strong>
+<div class="breakdown"><span data-en="Sales">매출</span> 14,709,600 <em>−</em> <span data-en="Refunds">환불</span> 764,100</div>
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="channel"><span data-en="Web shop">자사몰</span><b>5,099,300</b></div>
+<div class="channel"><span data-en="Marketplace A">오픈마켓 A</span><b>4,826,200</b></div>
+<div class="channel"><span data-en="Marketplace B">오픈마켓 B</span><b>4,020,000</b></div>
+</div>
 <button class="consult" data-en="Discuss sales reporting ↗">매출 집계 문의하기 ↗</button></article>
 <article>
-<div class="mock inbox" role="img" aria-label="문의 내용을 읽고 AI가 수량과 날짜를 정리한 예시">
-<div class="minihead"><span>02 / AI</span><span data-en="Sample">예시</span></div>
-<div class="window"><div class="quote" data-en="“Can you deliver 30 mugs by March 12?”">“머그컵 30개, 3월 12일까지 받을 수 있나요?”</div>
-<div class="parsed"><div><span data-en="Product">품목</span><b data-en="Mug">머그컵</b></div><div><span data-en="Quantity">수량</span><b>30</b></div><div><span data-en="Due date">희망일</span><b>03.12</b></div></div>
-<div class="review"><i></i><span data-en="Draft ready for review">담당자 확인 대기</span></div></div></div>
-<h3 data-en="Turn customer messages into quote drafts">고객 문의에서 견적 초안까지</h3>
-<p data-en="AI extracts products, quantities and dates from messages. I connect your price list to draft a quote and flag missing details. Your team reviews it before sending.">AI가 문의에서 품목과 수량, 희망일을 추려요. 단가표와 연결해 견적 초안을 만들고, 빠진 정보는 따로 표시합니다. 발송 전에는 담당자가 확인해요.</p>
+<div class="minihead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg>02 &nbsp; AI AUTOMATION</div>
+<h3 data-en="From inquiry to quote">고객 문의로 견적 초안 작성</h3>
+<p data-en="AI reads the request and looks up prices. Your team reviews the draft and confirms delivery before sending it.">AI가 문의에서 품목과 수량을 추려 단가표와 연결해요. 담당자는 견적 초안과 납기 가능 여부를 확인한 뒤 발송해요.</p>
+<div class="mock inbox">
+<div class="cap"><b data-en="Customer inquiry">고객 문의</b><span data-en="Received 10:24">오전 10:24 접수</span></div>
+<div class="quote" data-en="“Can you deliver 30 mugs by March 12?”">“머그컵 30개, 3월 12일까지 받을 수 있나요?”</div>
+<div class="sheethead"><b data-en="Quote draft">견적 초안</b><span data-en="Needs review">담당자 확인 대기</span></div>
+<div class="line"><span data-en="Mug × 30">머그컵 30개</span><b data-en="₩5,000 each">개당 5,000원</b></div>
+<div class="line"><span data-en="Requested date">희망 납기일</span><b data-en="March 12">3월 12일</b></div>
+<div class="total"><b data-en="Item subtotal">상품 합계</b><strong>150,000<small data-en=" KRW">원</small></strong></div>
+</div>
 <button class="consult" data-en="Discuss quote automation ↗">견적 자동화 문의하기 ↗</button></article>
 </div></section>
 <section id="history"><div class="section-label"><h2>History<span>.</span></h2><p data-en="Independent projects and hackathon entries">직접 만든 서비스와 해커톤 출품 기록입니다.</p></div>
@@ -48,4 +57,4 @@
 <a class="alt" href="https://kmong.com/@hibi89" target="_blank" rel="noopener">크몽에서 문의하기</a>
 </dialog>
 <dialog id="cover" aria-labelledby="cover-title"><header><strong id="cover-title" data-en="Gongbaek Sanggwon · Project cover">공백상권 · 대표 이미지</strong><button type="button" data-en="Close" onclick="this.closest('dialog').close()">닫기</button></header><img src="sanggwon.webp" alt="반경 1~5km 주변의 247개 업종별 점포 수 비교"></dialog>
-<script src="backend.js?v=ax3"></script></body></html>
+<script src="backend.js?v=ax4"></script></body></html>
