@@ -11,12 +11,16 @@
  bar.innerHTML='<span>TODAY <b>—</b>　 TOTAL <b>—</b></span><details><summary>'+(en?'Page views · KST':'조회수 · 한국 시간')+'</summary><p>'+(en?'We count page views, source, campaign codes and clicks with a random browser ID. Details are kept for 180 days.':'무작위 브라우저 ID로 조회수, 유입 채널, 링크 코드와 버튼 클릭을 집계해요. 상세 기록은 최대 180일간 분석에 사용해요.')+' <button type="button"></button></p></details>'
  document.querySelector('footer').after(bar)
  const btn=bar.querySelector('button')
+ const automatic=navigator.webdriver||/HeadlessChrome/i.test(navigator.userAgent)
+ if(location.hash==='#hibi-review'){
+  try{localStorage.pfSkip='1';localStorage.removeItem('pfId');history.replaceState(null,'',location.pathname+location.search)}catch{}
+ }
  let off=true,id
- try{off=localStorage.pfSkip==='1'||navigator.globalPrivacyControl===true
+ try{off=automatic||localStorage.pfSkip==='1'||navigator.globalPrivacyControl===true
  if(!off){id=localStorage.pfId||crypto.randomUUID();localStorage.pfId=id}}catch{off=true}
- function label(){btn.textContent=off?(en?'Enable analytics':'집계 허용'):(en?'Opt out':'이 브라우저 제외')}
+ function label(){bar.querySelector('summary').textContent=(en?'Page views · KST':'조회수 · 한국 시간')+(off?(en?' · Excluded':' · 집계 제외 중'):'');btn.textContent=off?(en?'Enable analytics':'집계 허용'):(en?'Opt out':'이 브라우저 제외')}
  label()
- btn.onclick=()=>{try{if(navigator.globalPrivacyControl)throw Error()
+ btn.onclick=()=>{try{if(automatic||navigator.globalPrivacyControl)throw Error()
  localStorage.pfSkip=off?'0':'1';if(!off)localStorage.removeItem('pfId');location.reload()}catch{btn.textContent=en?'Browser privacy settings apply':'브라우저 보호 설정 적용 중'}}
  const opts={credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}
  const send=(action,item='')=>fetch(api,{...opts,method:'POST',body:JSON.stringify({id,page:ax?'ax':'design',source,campaign,action,item})})
@@ -26,7 +30,7 @@
  bar.querySelectorAll('b').forEach((el,i)=>el.textContent=Number(i?d.total:d.today).toLocaleString('en-US'))
  return !off
  }).catch(()=>false)
- window.portfolioEvent=(action,item)=>ready.then(ok=>ok&&send(action,item)).catch(()=>{})
+ window.portfolioEvent=(action,item)=>ready.then(ok=>ok&&localStorage.pfSkip!=='1'&&send(action,item)).catch(()=>{})
  document.addEventListener('click',e=>{
  const a=e.target.closest('a')
  if(!a)return
