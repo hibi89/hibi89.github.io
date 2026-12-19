@@ -3,7 +3,7 @@
 <meta name="description" content="HIBI의 영상 편집, 모션 그래픽, 브랜드 비주얼과 웹 작업 모음. 16초 쇼릴과 인터랙티브 데모를 살펴보세요.">
 <meta property="og:image" content="https://hibi89.github.io/run.png"><meta property="og:title" content="HIBI — Motion & Design"><meta property="og:description" content="영상부터 웹까지, 16초 쇼릴과 작업 모음"><meta name="theme-color" content="#101113">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="studio.css?v=5">
+<link rel="stylesheet" href="studio.css?v=6">
 <body>
 <a href="#work" class="skip">작업 목록으로 이동</a>
 <header class="top"><a class="logo" href="#" aria-label="HIBI 처음으로"><img src="mark.svg" alt="">HIBI</a>
@@ -12,6 +12,10 @@
 <div id="mPanel" hidden><label>배경음악<select id="track"><option value="current">Current · 라운지</option><option value="glade">Glade · 피아노</option><option value="dusk">Dusk · 그루브</option></select></label><label>음량<input type="range" id="vol" min="0" max="100" value="32"></label><div role="status" id="mStatus">재생 버튼을 눌러 주세요.</div></div></div>
 <button id="theme"  aria-label="밝은 테마로 변경"></button><a href="#contact" class="pill" aria-haspopup="dialog">작업 문의 <span>↗</span></a></div></header>
 <main><section class="hero" aria-label="대표 프로젝트">
+<button hidden type="button" id="crystal-toggle" aria-label="눈결정 효과" aria-pressed="false">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<path id="branch" d="M12 1v22M9 4l3 3 3-3M9 20l3-3 3 3"/><use href="#branch" transform="rotate(60 12 12)"/><use href="#branch" transform="rotate(120 12 12)"/>
+</svg></button>
 <img id="scene" src="run.webp" fetchpriority="high" alt="">
 <div class="lead" aria-live="polite">
 <div class="eyebrow"><b></b> FEATURED WORK</div>
@@ -33,6 +37,7 @@
 <span role="status" id="mail-status"></span>
 <a class="alt" href="https://kmong.com/@hibi89" target="_blank" rel="noopener">크몽에서 문의하기</a>
 </dialog>
-<script src="main.js?v=studio5"></script></body></html>
+<script src="main.js?v=studio5"></script><canvas hidden id="crystals" aria-hidden="true"></canvas>
+<script src="crystals.js?v=1"></script></body></html>
 
 

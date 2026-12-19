@@ -55,3 +55,11 @@ dialog{padding:0;width:min(980px,94vw);max-height:92dvh;border:1px solid var(--l
 
 .thumb:is(.sales,.winter,.trustflow){background:#081425}
 .thumb:is(.sales,.winter,.trustflow) img,.card:hover .thumb:is(.sales,.winter,.trustflow) img{object-fit:contain;transform:none}
+
+#crystals{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#crystal-toggle{position:absolute;right:var(--pad);top:22px;border-radius:50%;width:44px;height:44px;border:1px solid #fff6;background:#09121db3;color:#fff;display:grid;place-items:center;z-index:1}
+#crystal-toggle[hidden],#crystals[hidden]{display:none}
+#crystal-toggle[aria-pressed=true]{color:var(--lime)}
+#crystal-toggle:hover,#crystal-toggle:focus-visible{border-color:currentColor;background:#081421}
+@media(max-width:600px){#crystal-toggle{top:13px}}
+@media print{#crystal-toggle,#crystals{display:none}}
