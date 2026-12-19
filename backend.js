@@ -56,7 +56,8 @@ async function copy(text){
 $('#shareB').onclick=()=>copy(base)
 const dialog=$('#inquiry'),address=$('#address').textContent
 const originalTitle=$('#inquiry-title').textContent,originalText=$('#inquiry p').textContent
-function ask(){
+function ask(item=''){
+ window.portfolioEvent?.(item==='hire'?'hire':'inquiry',item==='hire'?'':item)
  $('#inquiry-title').textContent=originalTitle
  $('#inquiry p').textContent=originalText
  dialog.showModal()
@@ -65,7 +66,7 @@ $('#ask').onclick=()=>ask();$('#workWith').onclick=e=>{e.preventDefault();ask()}
 $('.close').onclick=()=>dialog.close()
 $('#copy-mail').onclick=async()=>{
  try{
-  await navigator.clipboard.writeText(address)
+  await navigator.clipboard.writeText(address);window.portfolioEvent?.('copy')
   $('#mail-status').textContent=t('이메일 주소를 복사했어요.','Email address copied.')
  }catch{
   const range=document.createRange(),selection=getSelection()
@@ -77,7 +78,7 @@ $('#copy-mail').onclick=async()=>{
 }
 dialog.onclose=()=>$('#mail-status').textContent=''
 
-document.querySelectorAll('.consult').forEach(btn=>btn.onclick=()=>ask())
+document.querySelectorAll('.consult').forEach((btn,i)=>btn.onclick=()=>ask(['sales','quote','rag','candles'][i]))
 const historyRows=[
  ['2026.12','HAE TrustFlow',t('Atlassian Codegeist 2026 출품','Atlassian Codegeist 2026 entry'),
   t('Jira에서 승인 이후 바뀐 근거와 다시 확인할 항목을 구분하는 Forge 앱을 만들었습니다.','Built a Forge app that shows which evidence changed after a Jira approval and which checks need another look.'),
@@ -121,7 +122,7 @@ for(const [date,title,type,summary,links,cover,status] of historyRows){
 if(en)$('#cover img').alt='Store counts across 247 business categories within a 1–5 km radius'
 $('#cover').onclick=e=>{if(e.target===$('#cover'))$('#cover').close()}
 $('#hire').onclick=()=>{
- ask()
+ ask('hire')
  $('#inquiry-title').textContent=t('채용 제안','Job opportunity')
  $('#inquiry p').textContent=t('회사와 포지션, 담당 업무, 근무 형태를 알려주세요. 채용 공고 링크도 좋아요.','Please share the company, role, responsibilities and work arrangement. A job posting link is welcome.')
 }

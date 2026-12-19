@@ -75,6 +75,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){opti
 track.onchange=()=>{bg.src=track.value+'.mp3';music()}
 vol.oninput=()=>bg.volume=Number(vol.value)/100
 function openWork(k){
+ window.portfolioEvent?.('work',k)
  blocked=Boolean(items[k][5]);music()
 
  const [title,kind,desc,pic,info,video]=items[k];$('#title').textContent=title;dlg.dataset.kind=kind;
@@ -96,13 +97,13 @@ function openWork(k){
 }
 const inquiry=$('#inquiry'),address=$('#address').textContent;
 $('#copy-mail').onclick=async()=>{
- try{await navigator.clipboard.writeText(address);$('#mail-status').textContent='이메일 주소를 복사했어요.'}
+ try{await navigator.clipboard.writeText(address);window.portfolioEvent?.('copy');$('#mail-status').textContent='이메일 주소를 복사했어요.'}
  catch{const range=document.createRange();range.selectNodeContents($('#address'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);$('#mail-status').textContent='위 주소를 선택했어요. 직접 복사해 주세요.'}
 };
 inquiry.onclose=()=>{if(location.hash==='#contact')history.replaceState(null,'',location.pathname+location.search);$('#mail-status').textContent=''};
 inquiry.onclick=e=>{const r=inquiry.getBoundingClientRect();if(e.target===inquiry&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))inquiry.close()};
 function sync(){const k=location.hash.slice(1);
- if(k==='contact'){if(dlg.open)dlg.close();if(!inquiry.open)inquiry.showModal();return}
+ if(k==='contact'){if(dlg.open)dlg.close();if(!inquiry.open){inquiry.showModal();window.portfolioEvent?.('inquiry')}return}
  if(inquiry.open)inquiry.close();
 if(ids.includes(k))openWork(k);else if(dlg.open)dlg.close()}
 dlg.onclose=()=>{if(dlg.open)return;$('#media').replaceChildren();blocked=false;music();if(ids.includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname)};
