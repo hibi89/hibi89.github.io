@@ -61,7 +61,7 @@ function music(){
  const running=wanted&&!blocked
  play.setAttribute('aria-pressed',running)
  play.setAttribute('aria-label',running?'배경음악 일시정지':'배경음악 재생')
- play.innerHTML=(running?'Ⅱ':'♫')+' <span>'+(running?track.selectedOptions[0].text.split(' ')[0]:'Music')+'</span>'
+ play.innerHTML=(running?'Ⅱ':'♫')+' <span>'+(running?track.selectedOptions[0].dataset.short||track.selectedOptions[0].text.split(' ')[0]:'Music')+'</span>'
  $('#mStatus').textContent=running?'한 곡 반복 재생 중':'재생 버튼을 눌러 주세요.'
  if(!running){bg.pause();return}
  if(!bg.getAttribute('src'))bg.src=track.value+'.mp3'
