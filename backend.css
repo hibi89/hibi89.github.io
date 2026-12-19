@@ -111,8 +111,26 @@
 .rag .quote{background:#282339}
 .answer{line-height:1.7;font-size:1.07em}
 .answer b,.sourceDoc b{color:var(--accent)}
-.sourceDoc,.axis{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#bcc5c6}
+.sourceDoc{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#bcc5c6}
 .sourceDoc{font-size:.93em;border-top:1px solid #303839;padding-top:16px}
-.candles svg{display:block;width:100%;height:clamp(105px,9vw,145px)}
-.axis{font:13px monospace}
-@media(max-width:480px){.axis{font-size:11px}.sourceDoc{padding-top:12px}.answer{font-size:15px}}
+@media(max-width:480px){.sourceDoc{padding-top:12px}.answer{font-size:15px}}
+
+.mock.candles{background:radial-gradient(ellipse at 99% 0%,#14332f77,transparent 55%),#0b1013;gap:8px;min-width:0;padding:clamp(16px,1.55vw,26px);container-type:inline-size}
+.market-head,.market-read,.market-foot,.market-head b,.ma{display:flex;align-items:center;gap:9px}
+.market-head,.market-foot{justify-content:space-between}
+.market-head b span{display:grid;place-items:center;border-radius:50%;width:26px;height:26px;color:#19170d;background:#ffb445;font:bold 19px Arial;transform:rotate(13deg)}
+.market-head small{font-size:clamp(12px,2.5cqw,14px);color:#c4cccf}
+.market-read b{font-size:clamp(21px,5.3cqw,32px);line-height:1.2;letter-spacing:-.035em}
+#cdelta{font-size:clamp(12px,2.6cqw,14px);font-weight:700;color:#63e7ba;background:#103428;padding:3px 7px;border-radius:6px}
+#cdelta.minus{color:#ff9392;background:#421f27}
+.market-read .ma{margin-left:auto;color:#e9c185;font-size:13px}
+.ma:before{content:"";width:15px;height:2px;background:currentColor}
+.plot{position:relative;height:clamp(148px,10vw,180px);flex:auto}
+#ohlc,#bar-index{position:absolute;inset:0;width:100%;height:100%;display:block;margin:0}
+#bar-index{opacity:0;cursor:crosshair;touch-action:pan-y;appearance:none}
+.plot:focus-within{outline:1px solid var(--accent);outline-offset:3px;border-radius:4px}
+.market-foot{font-size:clamp(12px,2.7cqw,15px);color:#c7d2d5;flex-wrap:wrap}
+.market-foot a{color:var(--accent);font-weight:700;padding:4px 0}
+.market-foot a:hover{text-decoration:underline}
+@container (max-width:370px){.market-read .ma{font-size:11px;gap:4px}.ma:before{width:9px}.market-head b{font-size:14px}}
+@container (max-width:310px){.market-read .ma{display:none}.market-head b span{width:20px;height:20px;font-size:15px}.market-head b{gap:4px}.market-read{gap:5px}.market-foot{gap:3px}.market-head small{font-size:11px}}

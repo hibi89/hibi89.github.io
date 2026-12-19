@@ -2,7 +2,7 @@
 <title>HIBI AX Engineer — AI · 업무 자동화 · 데이터 통합</title>
 <meta name="description" content="판매처별 주문 집계부터 고객 문의와 견적 초안 작성까지, 반복 업무에 맞춰 자동화 도구를 만듭니다.">
 <meta property="og:title" content="HIBI — AX Engineer"><meta property="og:image" content="https://hibi89.github.io/backend-cover.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css?v=8"><link rel="stylesheet" href="backend.css?v=ax5"></head>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css?v=8"><link rel="stylesheet" href="backend.css?v=ax6"></head>
 <body><header class="top"><a class="logo" href="./"><img src="mark.svg" alt="">HIBI</a>
 <nav><a class="domain" href="./">영상·디자인</a><a class="domain" aria-current="page" href="backend.html">AX Engineer</a><a href="#history">히스토리</a></nav>
 <div class="tools"><div class="language"><button id="lang" type="button" aria-expanded="false" aria-controls="languages" aria-label="언어 선택 · 한국어">한국어</button><div id="languages" hidden><a href="backend.html" lang="ko" hreflang="ko">한국어</a><a href="backend.html?lang=en" lang="en" hreflang="en">English</a></div></div><button id="theme"></button><button class="pill" id="ask">작업 문의 <span>↗</span></button></div></header>
@@ -51,15 +51,15 @@
 <div class="sourceDoc"><span data-en="Source">답변 근거</span><b data-en="Travel policy · p. 8, §4">출장비 규정.pdf · 8쪽 제4조</b></div>
 </div>
 <button class="consult" data-en="Discuss a RAG chatbot ↗">RAG 챗봇 문의하기 ↗</button></article>
-<article>
+<article id="candles">
 <div class="minihead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v4m0 9v6M3 6h4v9H3zM12 5v5m0 8v5m-2-13h4v8h-4zM19 1v3m0 6v6m-2-12h4v6h-4z"/></svg>04 &nbsp; MARKET DATA</div>
 <h3 data-en="Crypto candle collection">코인 캔들 데이터 수집</h3>
 <p data-en="Collect historical candles from Upbit and Bithumb. Save new records in SQLite and export a CSV for analysis.">업비트와 빗썸에서 종목별 시가·고가·저가·종가와 거래량을 수집해요. 새 데이터만 이어서 저장하고 분석용 CSV로 내보내요.</p>
 <div class="mock candles">
-<div class="cap"><b>BTC / KRW</b><span data-en="5 min · 18 candles">5분봉 · 18개</span></div>
-<svg viewBox="0 0 360 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20h360M0 50h360M0 80h360" stroke="#ffffff20" stroke-dasharray="3 4"/><path stroke="#78e5b2" d="M10 67V81 M10 75V70" stroke-width="1.5"/><rect x="5" y="70" width="10" height="5" rx="1" fill="#78e5b2"/><path stroke="#78e5b2" d="M30 61V74 M30 70V64" stroke-width="1.5"/><rect x="25" y="64" width="10" height="6" rx="1" fill="#78e5b2"/><path stroke="#ff9187" d="M50 58V76 M50 64V73" stroke-width="1.5"/><rect x="45" y="64" width="10" height="9" rx="1" fill="#ff9187"/><path stroke="#78e5b2" d="M70 66V80 M70 73V69" stroke-width="1.5"/><rect x="65" y="69" width="10" height="4" rx="1" fill="#78e5b2"/><path stroke="#78e5b2" d="M90 51V71 M90 69V57" stroke-width="1.5"/><rect x="85" y="57" width="10" height="12" rx="1" fill="#78e5b2"/><path stroke="#78e5b2" d="M110 41V62 M110 57V48" stroke-width="1.5"/><rect x="105" y="48" width="10" height="9" rx="1" fill="#78e5b2"/><path stroke="#ff9187" d="M130 42V63 M130 48V60" stroke-width="1.5"/><rect x="125" y="48" width="10" height="12" rx="1" fill="#ff9187"/><path stroke="#ff9187" d="M150 54V72 M150 60V66" stroke-width="1.5"/><rect x="145" y="60" width="10" height="6" rx="1" fill="#ff9187"/><path stroke="#78e5b2" d="M170 45V69 M170 66V51" stroke-width="1.5"/><rect x="165" y="51" width="10" height="15" rx="1" fill="#78e5b2"/><path stroke="#78e5b2" d="M190 32V54 M190 51V38" stroke-width="1.5"/><rect x="185" y="38" width="10" height="13" rx="1" fill="#78e5b2"/><path stroke="#78e5b2" d="M210 26V46 M210 38V32" stroke-width="1.5"/><rect x="205" y="32" width="10" height="6" rx="1" fill="#78e5b2"/><path stroke="#ff9187" d="M230 28V51 M230 32V44" stroke-width="1.5"/><rect x="225" y="32" width="10" height="12" rx="1" fill="#ff9187"/><path stroke="#ff9187" d="M250 39V63 M250 44V61" stroke-width="1.5"/><rect x="245" y="44" width="10" height="17" rx="1" fill="#ff9187"/><path stroke="#78e5b2" d="M270 49V67 M270 61V52" stroke-width="1.5"/><rect x="265" y="52" width="10" height="9" rx="1" fill="#78e5b2"/><path stroke="#78e5b2" d="M290 34V57 M290 52V39" stroke-width="1.5"/><rect x="285" y="39" width="10" height="13" rx="1" fill="#78e5b2"/><path stroke="#78e5b2" d="M310 21V45 M310 39V25" stroke-width="1.5"/><rect x="305" y="25" width="10" height="14" rx="1" fill="#78e5b2"/><path stroke="#ff9187" d="M330 15V38 M330 25V31" stroke-width="1.5"/><rect x="325" y="25" width="10" height="6" rx="1" fill="#ff9187"/><path stroke="#78e5b2" d="M350 10V35 M350 31V18" stroke-width="1.5"/><rect x="345" y="18" width="10" height="13" rx="1" fill="#78e5b2"/></svg>
-<div class="axis"><span>09:00</span><span>09:30</span><span>10:00</span><span>10:25</span></div>
-<div class="sourceDoc"><span data-en="Export">저장 파일</span><b>KRW-BTC_5m.csv</b></div>
+<div class="market-head"><b><span aria-hidden="true">₿</span> BTC / KRW</b><small data-en="5 min · Sample">5분봉 · 가상 데이터</small></div>
+<div class="market-read"><b id="cprice"></b><span id="cdelta"></span><span class="ma" data-en="5-bar MA">5봉 이동평균</span></div>
+<div class="plot"><svg id="ohlc" aria-hidden="true"></svg><input type="range" min="0" max="35" value="35" id="bar-index" aria-label="5분봉 선택"></div>
+<div class="market-foot"><span id="cvol"></span><a id="csv-example" download="sample_KRW-BTC_5m.csv" data-en="Sample CSV ↓">예시 CSV ↓</a></div>
 </div>
 <button class="consult" data-en="Discuss candle collection ↗">캔들 수집 문의하기 ↗</button></article>
 </div></section>
@@ -79,4 +79,4 @@
 <a class="alt" href="https://kmong.com/@hibi89" target="_blank" rel="noopener">크몽에서 문의하기</a>
 </dialog>
 <dialog id="cover" aria-labelledby="cover-title"><header><strong id="cover-title" data-en="Gongbaek Sanggwon · Project cover">공백상권 · 대표 이미지</strong><button type="button" data-en="Close" onclick="this.closest('dialog').close()">닫기</button></header><img src="sanggwon.webp" alt="반경 1~5km 주변의 247개 업종별 점포 수 비교"></dialog>
-<script src="backend.js?v=ax5"></script></body></html>
+<script src="backend.js?v=ax6"></script></body></html>

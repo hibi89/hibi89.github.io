@@ -153,3 +153,77 @@ const header=document.querySelector('.top')
 function headerSize(){document.documentElement.style.setProperty('--header-h',header.offsetHeight+'px')}
 headerSize()
 new ResizeObserver(headerSize).observe(header)
+
+// Fictional 5-minute bars. The chart and CSV share one data set.
+function marketPreview(){
+ const svg=$('#ohlc'), slider=$('#bar-index'), fmt=n=>n.toLocaleString('en-US')
+ const closes=[24,31,27,36,44,38,41,33,29,20,25,22,31,43,39,52,64,58,67,72,61,56,47,52,48,60,65,62,76,87,79,71,78,73,80,84]
+ const price=n=>96000000+n*10000
+ const bars=closes.map((c,i)=>{
+  const o=closes[i-1]??19, time=new Date((540+5*i)*60000).toISOString().slice(11,16)
+  return {time,o,c,h:Math.max(c,o)+2+i*7%6,l:Math.min(c,o)-2-i*5%7,v:(20+Math.abs(c-o)*6+i*19%42)/10}
+ })
+ const csv=['time_kst,open_krw,high_krw,low_krw,close_krw,volume_btc',...bars.map(b=>[b.time,price(b.o),price(b.h),price(b.l),price(b.c),b.v.toFixed(1)].join(','))]
+ $('#csv-example').href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv.join('\r\n'))
+ slider.ariaLabel=t('5분봉 선택','Select five-minute candle')
+ let w,h,x,y,plotWidth,step
+ function layout(){
+  w=svg.clientWidth;h=svg.clientHeight
+  if(!w||!h)return
+  const narrow=w<360
+  plotWidth=w-(narrow?59:83)
+  step=plotWidth/bars.length
+  slider.style.width=plotWidth+'px'
+  x=i=>(i+.5)*step
+  y=n=>10+(100-n)*(h-68)/100
+  const grid='#28343b',text='#9caeb7',up='#41d8ac',down='#ff777f',fs=narrow?10:12
+  let html=''
+  const line=(a,b,c,d,col,extra='')=>'<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+col+'" '+extra+'/>'
+  const label=(a,b,str,anchor='end')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" fill="'+text+'" font-size="'+fs+'">'+str+'</text>'
+  for(const n of [100,60,20]){
+   html+=line(0,y(n),plotWidth,y(n),grid,'stroke-dasharray="3 4"')+label(w-2,y(n)+4,narrow?(price(n)/1e6).toFixed(2)+'M':fmt(price(n)))
+  }
+  for(const i of [0,12,24]){
+   html+=line(x(i),7,x(i),h-22,grid)+label(x(i),h-4,bars[i].time,i?'middle':'start')
+  }
+  html+=label(plotWidth,h-4,'11:55')
+  let ma=''
+  bars.forEach(({o,c,h:hi,l,v},i)=>{
+   const col=c>=o?up:down,bw=step*.65,left=x(i)-bw/2
+   html+=line(x(i),y(hi),x(i),y(l),col,'stroke-width="1.25"')
+   html+='<rect x="'+left+'" y="'+y(Math.max(c,o))+'" width="'+bw+'" height="'+Math.max(1.5,Math.abs(y(o)-y(c)))+'" rx=".8" fill="'+col+'"/>'
+   html+='<rect x="'+left+'" y="'+(h-23-v*1.9)+'" width="'+bw+'" height="'+v*1.9+'" fill="'+col+'" opacity=".45"/>'
+   if(i>=4)ma+=(i===4?'M':' L')+x(i)+' '+y(closes.slice(i-4,i+1).reduce((a,b)=>a+b)/5)
+  })
+  if(w>310)html+='<path d="'+ma+'" stroke="#f4c379" stroke-width="1.45" fill="none" stroke-linejoin="round"/>'
+  svg.innerHTML=html+'<g id="cross"></g>'
+  show(+slider.value)
+ }
+ function show(i){
+  if(!step)return
+  slider.value=i
+  const b=bars[i],color=b.c>=b.o?'#63e7ba':'#ff9392'
+  const delta=(price(b.c)/price(b.o)-1)*100
+  const pct=(delta>=0?'+':'')+delta.toFixed(2)+'%'
+  $('#cprice').textContent='₩ '+fmt(price(b.c))
+  $('#cdelta').textContent=pct
+  $('#cdelta').classList.toggle('minus',delta<0)
+  $('#cvol').textContent=b.time+' · '+t('거래량 ','Vol. ')+b.v.toFixed(1)+' BTC'
+  slider.setAttribute('aria-valuetext',b.time+' · '+fmt(price(b.c))+' KRW · '+pct+' · '+b.v+' BTC')
+  const py=y(b.c),narrow=w<360,tag=narrow?(price(b.c)/1e6).toFixed(2)+'M':fmt(price(b.c))
+  const tagWidth=w-plotWidth-3
+  svg.querySelectorAll('text').forEach(el=>{el.style.visibility=Math.abs(+el.getAttribute('y')-4-py)<19?'hidden':'visible'})
+  $('#cross').innerHTML='<path stroke="'+color+'" stroke-opacity=".65" stroke-dasharray="3 3" d="M0 '+py+'H'+plotWidth+' M'+x(i)+' 4V'+(h-22)+'"/><rect x="'+(plotWidth+3)+'" y="'+(py-10)+'" width="'+tagWidth+'" height="20" rx="4" fill="'+color+'"/><text x="'+(plotWidth+3+tagWidth/2)+'" y="'+(py+4)+'" text-anchor="middle" font-size="'+(narrow?10:12)+'" font-weight="bold" fill="#071a19">'+tag+'</text>'
+ }
+ function point(e){
+  show(Math.min(35,Math.max(0,Math.floor((e.clientX-slider.getBoundingClientRect().left)/step))))
+ }
+ slider.oninput=()=>show(+slider.value)
+ slider.onpointermove=point
+ slider.onpointerdown=point
+ slider.onclick=e=>{if(e.detail)point(e)}
+ slider.onpointerleave=e=>{if(e.pointerType==='mouse'&&document.activeElement!==slider)show(35)}
+ new ResizeObserver(layout).observe(svg)
+ layout()
+}
+marketPreview()
