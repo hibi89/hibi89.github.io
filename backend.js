@@ -10,7 +10,7 @@ if(en){
  document.querySelectorAll('nav a').forEach((a,i)=>a.textContent=['Design','AX Engineer','History'][i])
  $('nav a:nth-child(2)').href='?lang=en';$('#lang').textContent='EN';$('#ask').textContent='Get in touch'
  $('#inquiry-title').textContent='Project inquiry';$('#inquiry p').textContent='Tell me what tools you use, what you repeat and the output you need. Please remove personal data from samples.'
- $('#copy-mail').textContent='Copy email';$('#write-mail').textContent='Write email';$('.alt').textContent='Contact on Kmong';$('.close').ariaLabel='Close'
+ $('#copy-mail').textContent='Copy email';$('.alt').textContent='Contact on Kmong';$('.close').ariaLabel='Close'
 }
 const langButton=$('#lang'),languages=$('#languages'),langBox=$('.language')
 langButton.setAttribute('aria-label',t('언어 선택 · 한국어','Select language · English'))
@@ -57,17 +57,29 @@ async function copy(text){
 }
 $('#shareB').onclick=()=>copy(base)
 const dialog=$('#inquiry'),address=$('#address').textContent
-function ask(name='AX Engineer'){
- const body=t('반복하는 업무\n현재 사용하는 도구\n희망 일정\n','Desired outcome\nCurrent tools\nTimeline\n')
- $('#write-mail').href='mailto:'+address+'?subject='+encodeURIComponent('[HIBI] '+name)+'&body='+encodeURIComponent(body)
+const originalTitle=$('#inquiry-title').textContent,originalText=$('#inquiry p').textContent
+function ask(){
+ $('#inquiry-title').textContent=originalTitle
+ $('#inquiry p').textContent=originalText
  dialog.showModal()
 }
 $('#ask').onclick=()=>ask();$('#workWith').onclick=e=>{e.preventDefault();ask()}
 $('.close').onclick=()=>dialog.close()
-$('#copy-mail').onclick=async()=>{await copy(address);$('#mail-status').textContent=$('#message').textContent}
+$('#copy-mail').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(address)
+  $('#mail-status').textContent=t('이메일 주소를 복사했어요.','Email address copied.')
+ }catch{
+  const range=document.createRange(),selection=getSelection()
+  range.selectNodeContents($('#address'))
+  selection.removeAllRanges()
+  selection.addRange(range)
+  $('#mail-status').textContent=t('위 주소를 선택했어요. 직접 복사해 주세요.','Email selected. Please copy it manually.')
+ }
+}
 dialog.onclose=()=>$('#mail-status').textContent=''
 
-document.querySelectorAll('.consult').forEach(btn=>btn.onclick=()=>ask(btn.closest('article').querySelector('h3').textContent))
+document.querySelectorAll('.consult').forEach(btn=>btn.onclick=()=>ask())
 const historyRows=[
  ['2026.12','HAE TrustFlow',t('Atlassian Codegeist 2026 출품','Atlassian Codegeist 2026 entry'),
   t('Jira에서 승인 이후 바뀐 근거와 다시 확인할 항목을 구분하는 Forge 앱을 만들었습니다.','Built a Forge app that shows which evidence changed after a Jira approval and which checks need another look.'),
@@ -80,9 +92,9 @@ const historyRows=[
   [[t('시연 0:40','Demo 0:40'),'./#sales']]],
  ['2026.10',t('공백상권','Gongbaek Sanggwon'),t('공공데이터 분석','Public data analysis'),
   t('반경 1~5km 안의 점포 분포를 247개 업종별로 비교하고 Python과 n8n으로 PDF·엑셀 보고서를 만드는 과정을 자동화했습니다.','Automated PDF and Excel reports with Python and n8n to compare 247 business categories within a 1–5 km radius.'),
-  [['GitHub','https://github.com/hibi89/gongbaek-sanggwon']]]
+  [],true]
 ]
-for(const [date,title,type,summary,links] of historyRows){
+for(const [date,title,type,summary,links,cover] of historyRows){
  const row=document.createElement('li')
  row.innerHTML='<time datetime="'+date.replace('.','-')+'">'+date+'</time><div><small>'+type+'</small><h3>'+title+'</h3><p>'+summary+'</p></div><div class="visit"></div>'
  for(const [label,href] of links){
@@ -90,7 +102,22 @@ for(const [date,title,type,summary,links] of historyRows){
   Object.assign(a,{href,target:'_blank',rel:'noopener',textContent:label+' ↗'})
   row.lastChild.append(a)
  }
+ if(cover){
+  const btn=document.createElement('button')
+  btn.className='cover-preview'
+  btn.setAttribute('aria-label',t('공백상권 표지 크게 보기','Enlarge project cover'))
+  btn.innerHTML='<img src="sanggwon.webp" alt=""><span aria-hidden="true">⤢</span>'
+  btn.onclick=()=>$('#cover').showModal()
+  row.lastChild.append(btn)
+ }
  $('#timeline').append(row)
+}
+if(en)$('#cover img').alt='Store counts across 247 business categories within a 1–5 km radius'
+$('#cover').onclick=e=>{if(e.target===$('#cover'))$('#cover').close()}
+$('#hire').onclick=()=>{
+ ask()
+ $('#inquiry-title').textContent=t('채용 제안','Job opportunity')
+ $('#inquiry p').textContent=t('회사와 포지션, 담당 업무, 근무 형태를 알려주세요. 채용 공고 링크도 좋아요.','Please share the company, role, responsibilities and work arrangement. A job posting link is welcome.')
 }
 function deep(){
  if(location.hash==='#contact'&&!dialog.open)ask()

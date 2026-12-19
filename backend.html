@@ -2,7 +2,7 @@
 <title>HIBI AX Engineer — AI · 업무 자동화 · 데이터 통합</title>
 <meta name="description" content="판매처별 주문 집계부터 고객 문의와 견적 초안 작성까지, 반복 업무에 맞춰 자동화 도구를 만듭니다.">
 <meta property="og:title" content="HIBI — AX Engineer"><meta property="og:image" content="https://hibi89.github.io/backend-cover.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css?v=4"><link rel="stylesheet" href="backend.css?v=ax1"></head>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css?v=8"><link rel="stylesheet" href="backend.css?v=ax2"></head>
 <body><header class="top"><a class="logo" href="./"><img src="mark.svg" alt="">HIBI</a>
 <nav><a class="domain" href="./">영상·디자인</a><a class="domain" aria-current="page" href="backend.html">AX Engineer</a><a href="#history">히스토리</a></nav>
 <div class="tools"><div class="language"><button id="lang" type="button" aria-expanded="false" aria-controls="languages" aria-label="언어 선택 · 한국어">한국어</button><div id="languages" hidden><a href="backend.html" lang="ko" hreflang="ko">한국어</a><a href="backend.html?lang=en" lang="en" hreflang="en">English</a></div></div><button id="theme"></button><button class="pill" id="ask">작업 문의 <span>↗</span></button></div></header>
@@ -33,15 +33,19 @@
 <button class="consult" data-en="Discuss quote automation ↗">견적 자동화 문의하기 ↗</button></article>
 </div></section>
 <section id="history"><div class="section-label"><h2>History<span>.</span></h2><p data-en="Independent projects and hackathon entries">직접 만든 서비스와 해커톤 출품 기록입니다.</p></div>
-<ol id="timeline"></ol></section></main>
+<ol id="timeline"></ol>
+<div class="ghprofile"><div><h3 data-en="Interested in working together?">함께 일할 개발자를 찾고 계신가요?</h3>
+<p data-en="Explore my work on GitHub or reach out about a role or project.">GitHub에서 개발 기록을 살펴보세요. 채용과 프로젝트 제안 모두 환영합니다.</p></div>
+<div class="visit"><a href="https://github.com/hibi89" target="_blank" rel="noopener">GitHub · hibi89 ↗</a><button id="hire" class="pill" data-en="Discuss a role ↗">채용 제안하기 ↗</button></div></div></section></main>
 <footer><strong><a href="#contact" id="workWith"></a></strong><a href="mailto:godls5898@gmail.com">godls5898@gmail.com</a><a href="./" id="homeB"></a></footer>
 <div id="message" role="status"></div><dialog id="inquiry" aria-labelledby="inquiry-title">
 <button class="close" type="button" aria-label="문의창 닫기" onclick="inquiry.close()">×</button>
 <h2 id="inquiry-title">작업 문의</h2>
 <p>지금 쓰는 도구와 반복하는 일, 받고 싶은 결과를 알려주세요. 예시 파일은 개인정보를 지우고 보내주세요.</p>
-<a id="address" href="mailto:godls5898@gmail.com">godls5898@gmail.com</a>
-<div class="actions"><a id="write-mail" href="mailto:godls5898@gmail.com">메일 쓰기</a><button type="button" id="copy-mail">주소 복사</button></div>
+<span id="address">godls5898@gmail.com</span>
+<div class="actions"><button type="button" id="copy-mail">주소 복사</button></div>
 <span role="status" id="mail-status"></span>
 <a class="alt" href="https://kmong.com/@hibi89" target="_blank" rel="noopener">크몽에서 문의하기</a>
 </dialog>
-<script src="backend.js?v=ax1"></script></body></html>
+<dialog id="cover" aria-labelledby="cover-title"><header><strong id="cover-title" data-en="Gongbaek Sanggwon · Project cover">공백상권 · 대표 이미지</strong><button type="button" data-en="Close" onclick="this.closest('dialog').close()">닫기</button></header><img src="sanggwon.webp" alt="반경 1~5km 주변의 247개 업종별 점포 수 비교"></dialog>
+<script src="backend.js?v=ax3"></script></body></html>

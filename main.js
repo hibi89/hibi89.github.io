@@ -95,7 +95,6 @@ function openWork(k){
  if(video)$("#media video").play().catch(()=>{});dlg.scrollTop=0;if(location.hash!=='#'+k)history.pushState({work:k},'','#'+k)
 }
 const inquiry=$('#inquiry'),address=$('#address').textContent;
-$('#write-mail').href='mailto:'+address+'?subject='+encodeURIComponent('[HIBI] 작업 문의')+'&body='+encodeURIComponent('작업 내용\r\n\r\n희망 일정\r\n\r\n참고 자료 및 예산 (선택)\r\n');
 $('#copy-mail').onclick=async()=>{
  try{await navigator.clipboard.writeText(address);$('#mail-status').textContent='이메일 주소를 복사했어요.'}
  catch{const range=document.createRange();range.selectNodeContents($('#address'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);$('#mail-status').textContent='위 주소를 선택했어요. 직접 복사해 주세요.'}
