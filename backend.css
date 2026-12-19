@@ -134,3 +134,12 @@
 .market-foot a:hover{text-decoration:underline}
 @container (max-width:370px){.market-read .ma{font-size:11px;gap:4px}.ma:before{width:9px}.market-head b{font-size:14px}}
 @container (max-width:310px){.market-read .ma{display:none}.market-head b span{width:20px;height:20px;font-size:15px}.market-head b{gap:4px}.market-read{gap:5px}.market-foot{gap:3px}.market-head small{font-size:11px}}
+
+footer strong::after{content:none}
+#workWith,.consult,#ask,#hire{display:inline-flex;align-items:center;gap:.42em}
+#workWith,.consult{color:var(--lime)}
+.light #workWith,.light .consult{color:#436500}
+:is(#workWith,.consult,#ask,#hire)::after{content:"→";display:inline-block;font:1.2em/1 Arial;transition:transform .18s ease}
+:is(#workWith,.consult,#ask,#hire):is(:hover,:focus-visible)::after{transform:translateX(4px)}
+#inquiry .alt::after{content:" ↗"}
+@media(prefers-reduced-motion:reduce){:is(#workWith,.consult,#ask,#hire)::after{transition:none;transform:none!important}}
