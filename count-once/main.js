@@ -51,7 +51,13 @@ async function show(n){
 $('run').onclick=async()=>{
  busy(true);const r=$('report');r.hidden=false;r.textContent='Checking all three issuer sheets…'
  try{
-  const evidence=await checkNetwork(engine,$('question').value.trim())
+  const question=$('question').value.trim()
+  const nums=question.match(/\d+/g)||[]
+  if(nums.length){
+   if(nums.length!==1||!/(?:box|serial|number)\s*#?\s*\d+\b/i.test(question)||/[.\-]\d/.test(question)||Number(nums[0])<1||Number(nums[0])>100)throw Error('INVALID_BOX')
+   pick(Number(nums[0])-1)
+  }
+  const evidence=await checkNetwork(engine,question)
   if(evidence.summary.distinct!==state.distinct||evidence.receipt.version!==state.revision||evidence.order.length!==4)throw Error()
   const {distinct,duplicates,missing,claimed}=evidence.summary
   const reports=evidence.reports
@@ -114,7 +120,7 @@ $('run').onclick=async()=>{
    }
   }
   allow.onclick=()=>run(true);deny.onclick=()=>run(false)
- }catch(e){if(e.message!=='UNKNOWN_QUESTION')console.warn('Review failed',e.name,e.message.slice(0,120));r.textContent=e.message==='UNKNOWN_QUESTION'?'Try “Which boxes overlap?”, “What is missing?” or “Is the order on hold?”':'This run could not be verified. No decision was issued.'}
+ }catch(e){if(e.message==='INVALID_BOX'){r.textContent='Choose one box from 1 to 100. For example, “Who claimed box 37?”';return}if(e.message!=='UNKNOWN_QUESTION')console.warn('Review failed',e.name,e.message.slice(0,120));r.textContent=e.message==='UNKNOWN_QUESTION'?'Try “Which boxes overlap?”, “What is missing?” or “Is the order on hold?”':'This run could not be verified. No decision was issued.'}
  finally{busy(false);r.focus({preventScroll:true});r.scrollIntoView({block:'nearest'})}
 }
 tabs.forEach((b,i)=>b.onclick=()=>show(i))

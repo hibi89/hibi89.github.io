@@ -28,9 +28,12 @@ export async function secondReview(first,summary,consented){
   signal?.throwIfAborted()
   assert(!tools?.length&&messages.some(m=>m.role==='user'&&m.content===input),'Unexpected peer context')
   const doc=JSON.parse(input)
-  const outcome=receive(doc.missing,doc.duplicates)
   const instructions=messages.filter(m=>m.role==='system').map(m=>m.content).join(' ')
-  assert(instructions.includes(outcome),'Unrecognized policy')
+  const labels=instructions.match(/return one of ([A-Z]+), ([A-Z]+), ([A-Z]+), or ([A-Z]+)\./i)
+  assert(labels,'Unrecognized policy')
+  const index=1+(doc.missing===0?1:0)+(doc.duplicates===0?2:0)
+  const outcome=labels[index]
+  assert(Object.hasOwn(outcomes,outcome),'Unsupported action')
   return {content:outcome,toolCalls:[]}
  }}
  const {result,slyData}=await session.invoke({user_message:{text:input},sly_data:{}},{chain,composition})
