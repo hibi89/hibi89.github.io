@@ -79,6 +79,9 @@ dialog.onclose=()=>$('#mail-status').textContent=''
 
 document.querySelectorAll('.consult').forEach((btn,i)=>btn.onclick=()=>ask(['sales','quote','rag','candles'][i]))
 const historyRows=[
+ ['2026.12','AutoML Studio',t('머신러닝 · 보고 자동화','Machine learning · Reporting'),
+  t('표에서 예측 모델을 비교하고 독립 평가 결과를 편집 가능한 PPT 12장으로 정리합니다. 가상 자료로 만든 영문 보고서를 확인해 보세요.','I built a local model comparison tool that turns holdout results into an editable 12-slide presentation. Explore the synthetic example and download the deck.'),
+  [[t('영문 사례와 PPT','Case study & slides'),'./automl-studio/']]],
  ['2026.12','Count Once',t('ON-AI · 물류 검증 시연','ON-AI · Logistics demo'),
   t('서명이 유효한 보고서에도 같은 상자가 두 번 잡힐 수 있어요. 가상 보고서 세 건의 일련번호를 대조해 중복된 상자를 찾고, 정정 전후의 수량을 보여 줍니다.','Even signed reports can count the same box twice. Compare serial numbers across three sample reports and see how correcting an overlap changes the total.'),
   [[t('시연 열기 · 영문','Try the demo'),'https://hibi89.github.io/count-once/']]],
