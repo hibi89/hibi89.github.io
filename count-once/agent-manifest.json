@@ -17,11 +17,11 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://api.otari.ai/api/v1",
-    "byok_router": "https://api.otari.ai/api/v1",
+    "base_url": "browser://count-once",
+    "model": "count-once-local",
     "mock": false
   },
-  "allowed_peers": [],
+  "allowed_peers": ["https://raw.githubusercontent.com"],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": []
@@ -57,7 +57,7 @@
   "deployment": {
     "mode": "static",
     "self_contained_runtime": true,
-    "browser_mock": true,
+    "browser_mock": false,
     "direct_byok": false,
     "direct_mcp_requires_cors": true,
     "public_mcp_facade": false
