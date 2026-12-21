@@ -79,6 +79,12 @@ dialog.onclose=()=>$('#mail-status').textContent=''
 
 document.querySelectorAll('.consult').forEach((btn,i)=>btn.onclick=()=>ask(['sales','quote','rag','candles'][i]))
 const historyRows=[
+ ['2026.12','Count Once',t('ON-AI · 물류 검증 시연','ON-AI · Logistics demo'),
+  t('서명이 유효한 보고서에도 같은 상자가 두 번 잡힐 수 있어요. 가상 보고서 세 건의 일련번호를 대조해 중복된 상자를 찾고, 정정 전후의 수량을 보여 줍니다.','Even signed reports can count the same box twice. Compare serial numbers across three sample reports and see how correcting an overlap changes the total.'),
+  [[t('시연 열기 · 영문','Try the demo'),'https://hibi89.github.io/count-once/']]],
+ ['2026.12','TRI 504',t('AI 진로 탐색 도구','AI career exploration'),
+  t('잘하는 일과 매일 하고 싶은 일을 구분하는 질문을 설계했습니다. 한 사람의 경험이 직업 비교 기준으로 바뀌는 과정을 실제 질문과 AI 답변으로 보여 줍니다.','Being good at a task and wanting to do it every day are different things. Follow a real example from the initial question to an AI prompt and a comparison of career paths.'),
+  [[t('사례 보기','View example · KO'),'https://tri504.pages.dev/']]],
  ['2026.12','HAE TrustFlow',t('Atlassian Codegeist 2026 출품','Atlassian Codegeist 2026 entry'),
   t('Jira에서 승인 이후 바뀐 근거와 다시 확인할 항목을 구분하는 Forge 앱을 만들었습니다.','Built a Forge app that shows which evidence changed after a Jira approval and which checks need another look.'),
   [[t('시연 1:24','Demo 1:24'),'https://www.youtube.com/watch?v=qrVIldPMJK8'],['Devpost','https://devpost.com/software/hae-trustflow']]],
