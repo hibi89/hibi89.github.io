@@ -1,5 +1,5 @@
 {
-  "brand": "ON-AI · Evidence Desk",
+  "brand": "Count Once",
   "networks": [
     {
       "name": "order_review",
@@ -31,7 +31,7 @@
     "network": "order_review",
     "front_man": "reviewer",
     "available": false,
-    "reason": "Local lab only."
+    "reason": "Browser demonstration only. No public MCP endpoint."
   },
   "theme": {
     "primary": "#2456e5"
@@ -57,8 +57,8 @@
   "deployment": {
     "mode": "static",
     "self_contained_runtime": true,
-    "browser_mock": false,
-    "direct_byok": true,
+    "browser_mock": true,
+    "direct_byok": false,
     "direct_mcp_requires_cors": true,
     "public_mcp_facade": false
   },
