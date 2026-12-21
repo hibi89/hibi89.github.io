@@ -28,11 +28,26 @@ jobs:
           npm install --ignore-scripts --no-audit --no-fund playwright@1.66.1
           npx playwright install chromium --only-shell
       - name: Test in fresh browser contexts
+        env:
+          LIVE: 'true'
+          RECORD: 'true'
         run: |
-          python3 -m http.server 41573 --bind 127.0.0.1 --directory count-once > /dev/null 2>&1 &
-          server=$!
-          trap 'kill "$server"' EXIT
+          for n in {1..12}; do
+            if curl -fsS https://hibi89.github.io/count-once/agent-manifest.json | grep -q 'browser://count-once'; then break; fi
+            sleep 5
+          done
           node review/check.mjs
+      - name: Encode the actual silent browser recording and verify its duration
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install --no-install-recommends ffmpeg
+          fi
+          cd review-output
+          ffmpeg -loglevel error -i Count-Once.webm -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -movflags +faststart -an Count-Once.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,width,height -of json Count-Once.mp4 > video.json
+          node -e "const v=require('./video.json');const t=Number(v.format.duration);if(t<75||t>=120||v.streams[0].codec_name!=='h264'||v.streams.length!==1)process.exit(1)"
+          ffmpeg -loglevel error -i Count-Once.mp4 -vf "fps=1/8,scale=400:-2,tile=3x4" -frames:v 1 frames.jpg
       - uses: actions/upload-artifact@v4
         if: always()
         with:
