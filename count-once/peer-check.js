@@ -29,7 +29,7 @@ export async function secondReview(first,summary,consented){
   assert(!tools?.length&&messages.some(m=>m.role==='user'&&m.content===input),'Unexpected peer context')
   const doc=JSON.parse(input)
   const instructions=messages.filter(m=>m.role==='system').map(m=>m.content).join(' ')
-  const labels=instructions.match(/return one of ([A-Z]+), ([A-Z]+), ([A-Z]+), or ([A-Z]+)\./i)
+  const labels=instructions.match(/return one of ([A-Z]+), ([A-Z]+), ([A-Z]+), (?:or )?([A-Z]+)\./i)
   assert(labels,'Unrecognized policy')
   const index=1+(doc.missing===0?1:0)+(doc.duplicates===0?2:0)
   const outcome=labels[index]
