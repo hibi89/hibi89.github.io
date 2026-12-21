@@ -37,7 +37,7 @@ export async function checkNetwork(engine,question=''){
     }}
   try{
     const res=await engine.run(question||'How many distinct boxes are here?')
-    if(JSON.parse(res.text).intent!==intent)throw Error('INTENT_MISMATCH')
+    if(JSON.parse(res).intent!==intent)throw Error('INTENT_MISMATCH')
     if(failure)throw failure
     if(seen.size!==3||!order.includes('auditor'))throw Error('NETWORK_STEP '+order.join(' / '))
     return {summary:seen.get('check_allocation'),reports:seen.get('read_sources'),receipt:seen.get('get_receipt'),order,intent}

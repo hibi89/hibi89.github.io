@@ -114,7 +114,7 @@ $('run').onclick=async()=>{
    }
   }
   allow.onclick=()=>run(true);deny.onclick=()=>run(false)
- }catch(e){r.textContent=e.message==='UNKNOWN_QUESTION'?'Try “Which boxes overlap?”, “What is missing?” or “Is the order on hold?”':'This run could not be verified. No decision was issued.'}
+ }catch(e){if(e.message!=='UNKNOWN_QUESTION')console.warn('Review failed',e.name,e.message.slice(0,120));r.textContent=e.message==='UNKNOWN_QUESTION'?'Try “Which boxes overlap?”, “What is missing?” or “Is the order on hold?”':'This run could not be verified. No decision was issued.'}
  finally{busy(false);r.focus({preventScroll:true});r.scrollIntoView({block:'nearest'})}
 }
 tabs.forEach((b,i)=>b.onclick=()=>show(i))
