@@ -1,5 +1,6 @@
 import {Engine} from './runtime/index.js'
-import {checkNetwork} from './plan.js'
+import {checkNetwork} from './plan.js?v=04'
+import {secondReview,safetyChecks} from './peer-check.js'
 import {publish,examine} from './audit.js'
 const $=s=>document.getElementById(s)
 const tabs=[...document.querySelectorAll('button[data-n]')]
@@ -11,7 +12,13 @@ const story=[
  ['One claim for every serial.','B now claims 61–76. No serial appears twice. A human can now compare the revised sheets with the physical delivery.']]
 const trials=[[100,'HOLD',100,'HOLD'],[96,'HOLD',99,'HOLD'],[100,'HOLD',100,'CLEAR'],[100,'CLEAR',100,'CLEAR']]
 let state,bundle,selected
-const busy=value=>[...tabs,$('run')].forEach(b=>b.disabled=value)
+const busy=value=>[...tabs,$('run'),$('question'),...$('cells').children].forEach(b=>b.disabled=value)
+$('question').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('run').click()}
+$('question').oninput=()=>{$('report').hidden=true}
+$('checks').onclick=async()=>{
+ try{$('checkResult').textContent='Blocked as expected · '+(await safetyChecks(engine)).join(' · ')}
+ catch(e){$('checkResult').textContent='Could not verify every safeguard. '+e.message}
+}
 function pick(i){
  selected=i
  const serial=state.slots[i]
@@ -44,7 +51,7 @@ async function show(n){
 $('run').onclick=async()=>{
  busy(true);const r=$('report');r.hidden=false;r.textContent='Checking all three issuer sheets…'
  try{
-  const evidence=await checkNetwork(engine)
+  const evidence=await checkNetwork(engine,$('question').value.trim())
   if(evidence.summary.distinct!==state.distinct||evidence.receipt.version!==state.revision||evidence.order.length!==4)throw Error()
   const {distinct,duplicates,missing,claimed}=evidence.summary
   const reports=evidence.reports
@@ -56,13 +63,27 @@ $('run').onclick=async()=>{
   const agreed=a===c&&b===d
   r.replaceChildren()
   const line=(tag,copy)=>{const el=document.createElement(tag);el.textContent=copy;r.append(el)}
-  line('h2','Reviewer → Auditor → Reviewer')
+  const ranges=qty=>{
+    const groups=[]
+    state.slots.forEach((claims,i)=>{
+      if(claims.length!==qty)return
+      const last=groups.at(-1)
+      if(last&&last[1]===i)last[1]++
+      else groups.push([i+1,i+1])
+    })
+    return groups.map(([a,b])=>a===b?a:a+'–'+b).join(', ')
+  }
+  line('h2',evidence.intent==='receipt'?evidence.receipt.status:evidence.intent==='overlap'?
+   (duplicates?'Repeated serials · '+ranges(2):'No competing claims'):
+   (missing?'Missing serials · '+ranges(0):'All 100 serials are covered'))
   line('p','Box '+serial+' · '+(owners.length?'Claimed by '+owners.join(' and '):'Missing from every sheet')+'. The auditor counted '+distinct+' distinct serials across three verified sheets.')
   line('p','Reviewer checked the receipt. '+evidence.receipt.status+' · No transfer initiated.')
   line('p',story[state.revision-1][1])
   line('h3','Recorded model test · '+(agreed?(a===distinct?'Matching counts':'Shared counting error'):'Different answers'))
   line('p','Inventory role: '+a+' / '+b+'　·　Challenge role: '+c+' / '+d)
-  line('p','These are saved answers from the same Qwen3 4B model. The live check uses three read-only tools in a fixed order.')
+  line('p','Saved answers from two prompts to the same Qwen3 4B model.')
+  const steps={auditor:'Auditor',website_read_sources:'Read sheets',website_check_allocation:'Count serials',website_get_receipt:'Check status'}
+  line('p','Live route · Reviewer → '+evidence.order.map(step=>steps[step]).join(' → '))
   const save=document.createElement('button')
   save.textContent='Save evidence (.json)'
   save.onclick=()=>{
@@ -72,13 +93,35 @@ $('run').onclick=async()=>{
    setTimeout(()=>URL.revokeObjectURL(link.href),5000)
   }
   r.append(save)
- }catch{r.textContent='This run could not be verified. No decision was issued.'}
+  const details=document.createElement('details')
+  const summary=document.createElement('summary')
+  summary.textContent='Optional · Check the receiving policy'
+  const info=document.createElement('p')
+  info.textContent='Load three public files from raw.githubusercontent.com for this check? GitHub receives a web request including your IP. The policy runs here on two counts. Your question, shipment and credentials stay in this browser.'
+  const allow=document.createElement('button'),deny=document.createElement('button')
+  allow.textContent='Allow once';deny.textContent='Keep local'
+  const status=document.createElement('p');status.setAttribute('role','status')
+  details.append(summary,info,allow,deny,status);r.append(details)
+  const run=async ok=>{
+   allow.disabled=deny.disabled=true
+   status.textContent='Checking…'
+   try{
+    const answer=await secondReview(engine,evidence.summary,ok)
+    status.textContent='Receiving policy · '+answer+' Local execution · No private context.'
+   }catch(e){
+    status.textContent=ok?'Policy unavailable. No external confirmation.':'Permission denied. No external request sent.'
+    if(ok)console.warn('Policy check failed',e.message)
+   }
+  }
+  allow.onclick=()=>run(true);deny.onclick=()=>run(false)
+ }catch(e){r.textContent=e.message==='UNKNOWN_QUESTION'?'Try “Which boxes overlap?”, “What is missing?” or “Is the order on hold?”':'This run could not be verified. No decision was issued.'}
  finally{busy(false);r.focus({preventScroll:true});r.scrollIntoView({block:'nearest'})}
 }
 tabs.forEach((b,i)=>b.onclick=()=>show(i))
 busy(true)
 try{
  bundle=await (await fetch('./reports.json')).json()
- await engine.loadTop()
+  await engine.loadTop()
+  if(engine.top.network.name!=='order_review'||engine.top.network.findFrontMan()!=='reviewer')throw Error('NETWORK_MISMATCH')
  await show(0)
 }catch{$('evidenceNote').textContent='The agent network is unavailable. Refresh to retry.'}
