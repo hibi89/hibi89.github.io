@@ -2,11 +2,14 @@ const $=s=>document.querySelector(s), params=new URLSearchParams(location.search
 const t=(k,e)=>en?e:k
 document.documentElement.lang=en?'en':'ko'
 const base='https://hibi89.github.io/backend.html'+(en?'?lang=en':'')
-function skin(v){document.documentElement.classList.toggle('light',v);$('#theme').textContent=v?'☾':'☼';$('#theme').ariaLabel=v?t('어둡게','Dark mode'):t('밝게','Light mode');try{localStorage.setItem('hibi-light',v?'1':'0')}catch{}}
+function skin(v){document.documentElement.classList.toggle('light',v);$('#theme').ariaLabel=v?t('어둡게','Dark mode'):t('밝게','Light mode');try{localStorage.setItem('hibi-light',v?'1':'0')}catch{}}
 let light=false;try{light=localStorage.getItem('hibi-light')==='1'}catch{}
 skin(light);$('#theme').onclick=()=>skin(!document.documentElement.classList.contains('light'))
 if(en){
  document.title='HIBI — AX Engineer'
+ $('#ax-site').href='https://frozen-lightening.pages.dev/en/'
+ $('#ax-site').hreflang='en'
+ $('#return-count').ariaLabel='Change the number of returned units'
  $('nav a[aria-current]').href='?lang=en';$('#lang').textContent='EN';$('#ask').textContent='Get in touch'
  $('#inquiry-title').textContent='Project inquiry';$('#inquiry p').textContent='Tell me what tools you use, what you repeat and the output you need. Please remove personal data from samples.'
  $('#copy-mail').textContent='Copy email';$('.alt').textContent='Contact on Kmong';$('.close').ariaLabel='Close'
@@ -46,7 +49,19 @@ if(en){
 }
 $('#homeB').textContent=t('영상·디자인 보기','Motion & design')
 $('#workWith').textContent=t('업무 자동화 문의','Discuss your workflow')
-$('#shareB').textContent=t('페이지 링크 복사','Copy page link')
+$('#shareB').title=$('#shareB').ariaLabel=t('페이지 링크 복사','Copy page link')
+const returnCount=$('#return-count')
+returnCount.addEventListener('click',e=>{
+ const button=e.target.closest('[data-count]')
+ if(!button)return
+ const count=Number(button.dataset.count)
+ if(![0,5,10].includes(count))return
+ for(const option of returnCount.querySelectorAll('button'))option.setAttribute('aria-pressed',String(option===button))
+ const net=100-count
+ const diff=(count*24000).toLocaleString('ko-KR')
+ $('#ax-units').textContent=t('100개 / '+net+'개','100 / '+net+' units')
+ $('#ax-gap').textContent=t(diff+'원','₩'+diff)
+})
 let timer
 async function copy(text){
  try{await navigator.clipboard.writeText(text);$('#message').textContent=t('복사했어요','Copied');clearTimeout(timer);timer=setTimeout(()=>$('#message').textContent='',1700)}
@@ -55,10 +70,19 @@ async function copy(text){
 $('#shareB').onclick=()=>copy(base)
 const dialog=$('#inquiry'),address=$('#address').textContent
 const originalTitle=$('#inquiry-title').textContent,originalText=$('#inquiry p').textContent
+const questions={
+ sales:[t('매출 집계 문의','Sales reporting'),t('판매처와 주문 파일 형식, 환불 처리 기준을 알려주세요. 예시 파일은 주문자 정보를 지우고 보내주세요.','Which stores and file formats do you use? How should refunds be counted? Please remove customer details from any samples.')],
+ quote:[t('견적 자동화 문의','Quote automation'),t('문의가 들어오는 채널과 단가표 형식, 발송 전에 확인할 항목을 알려주세요. 실제 고객 정보는 보내지 않으셔도 돼요.','How do requests arrive, how do you store prices and who approves a quote? A fictional request is enough.')],
+ rag:[t('사내 문서 검색 문의','Internal document search'),t('문서 형식과 자주 받는 질문, 부서별 열람 범위를 알려주세요. 기밀 문서 대신 예시 질문만 보내셔도 돼요.','What formats do you use, who can see each document and what do people ask? Please send a sample question without confidential files.')],
+ candles:[t('캔들 수집 문의','Candle collection'),t('거래소와 종목, 봉 간격, 수집 기간과 저장 형식을 알려주세요. 계정 정보나 API 키는 보내지 마세요.','Which exchanges, markets, intervals, date range and export formats do you need? Please keep account details and API keys private.')],
+ hire:[t('채용 제안','Job opportunity'),t('회사와 포지션, 담당 업무, 근무 형태를 알려주세요. 채용 공고 링크도 좋아요.','Please share the company, role, responsibilities and work arrangement. A job posting link is welcome.')]
+}
 function ask(item=''){
  window.portfolioEvent?.(item==='hire'?'hire':'inquiry',item==='hire'?'':item)
- $('#inquiry-title').textContent=originalTitle
- $('#inquiry p').textContent=originalText
+ const [title,description]=questions[item]||[originalTitle,originalText]
+ $('#inquiry-title').textContent=title
+ $('#inquiry p').textContent=description
+ $('#mail-status').textContent=''
  dialog.showModal()
 }
 $('#ask').onclick=()=>ask();$('#workWith').onclick=e=>{e.preventDefault();ask()}
@@ -75,9 +99,12 @@ $('#copy-mail').onclick=async()=>{
   $('#mail-status').textContent=t('위 주소를 선택했어요. 직접 복사해 주세요.','Email selected. Please copy it manually.')
  }
 }
-dialog.onclose=()=>$('#mail-status').textContent=''
+dialog.onclose=()=>{
+ $('#mail-status').textContent=''
+ if(location.hash==='#contact')history.replaceState(null,'',location.pathname+location.search)
+}
 
-document.querySelectorAll('.consult').forEach((btn,i)=>btn.onclick=()=>ask(['sales','quote','rag','candles'][i]))
+document.querySelectorAll('.consult').forEach(btn=>btn.onclick=()=>ask(btn.dataset.topic))
 const historyRows=[
  ['2026.12','AutoML Studio',t('머신러닝 · 보고 자동화','Machine learning · Reporting'),
   t('표에서 예측 모델을 비교하고 독립 평가 결과를 편집 가능한 PPT 12장으로 정리합니다. 가상 자료로 만든 영문 보고서를 확인해 보세요.','I built a local model comparison tool that turns holdout results into an editable 12-slide presentation. Explore the synthetic example and download the deck.'),
@@ -99,7 +126,7 @@ const historyRows=[
   [[t('시연 0:40','Demo 0:40'),'./#sales']]],
  ['2026.11',t('코인 캔들 수집기','Crypto candle collector'),t('데이터 수집 도구 · 개발 검증','Data collection · Development tests'),
   t('업비트와 빗썸의 비트코인 원화 거래 데이터를 SQLite에 저장하고 CSV로 내보내는 도구를 만들었습니다. 두 거래소에서 소량 수집과 증분 저장을 확인했습니다.','Built a tool to save KRW-BTC candles from Upbit and Bithumb to SQLite and export CSV files. Verified small batches and incremental updates on both exchanges.'),
-  [],false,'Windows Server 2022 · CI ✓'],
+  [[t('예시 차트 보기','Explore the chart'),'#candles']],false,'Windows Server 2022 · CI ✓'],
  ['2026.10',t('공백상권','Gongbaek Sanggwon'),t('공공데이터 분석','Public data analysis'),
   t('반경 1~5km 안의 점포 분포를 247개 업종별로 비교하고 Python과 n8n으로 PDF·엑셀 보고서를 만드는 과정을 자동화했습니다.','Automated PDF and Excel reports with Python and n8n to compare 247 business categories within a 1–5 km radius.'),
   [],true]
@@ -109,7 +136,8 @@ for(const [date,title,type,summary,links,cover,status] of historyRows){
  row.innerHTML='<time datetime="'+date.replace('.','-')+'">'+date+'</time><div><small>'+type+'</small><h3>'+title+'</h3><p>'+summary+'</p></div><div class="visit"></div>'
  for(const [label,href] of links){
   const a=document.createElement('a')
-  Object.assign(a,{href,target:'_blank',rel:'noopener',textContent:label+' ↗'})
+  const local=href.startsWith('#')
+  Object.assign(a,{href,target:local?'_self':'_blank',rel:'noopener',textContent:label+(local?' ↑':' ↗')})
   row.lastChild.append(a)
  }
  if(status){
@@ -129,32 +157,12 @@ for(const [date,title,type,summary,links,cover,status] of historyRows){
 }
 if(en)$('#cover img').alt='Store counts across 247 business categories within a 1–5 km radius'
 $('#cover').onclick=e=>{if(e.target===$('#cover'))$('#cover').close()}
-$('#hire').onclick=()=>{
- ask('hire')
- $('#inquiry-title').textContent=t('채용 제안','Job opportunity')
- $('#inquiry p').textContent=t('회사와 포지션, 담당 업무, 근무 형태를 알려주세요. 채용 공고 링크도 좋아요.','Please share the company, role, responsibilities and work arrangement. A job posting link is welcome.')
-}
+$('#hire').onclick=()=>ask('hire')
 function deep(){
  if(location.hash==='#contact'&&!dialog.open)ask()
  if(location.hash==='#history')$('#history').scrollIntoView()
 }
 window.addEventListener('hashchange',deep)
-const art=$('.art')
-let wires='',plates=''
-for(let r of [0,1,2,3]){
- let line=''
- for(let i=0;i<8;i++){
-  const y=10+i*22,x=190+i*15
-  line+='<path d="M'+x+' '+y+'l95 55h78l105 61"/><circle cx="'+x+'" cy="'+y+'" r="2.2" fill="#acfc42"/>'
- }
- wires+='<g transform="translate(375,250) scale('+(r%2?-1:1)+','+(r>1?-1:1)+')">'+line+'</g>'
-}
-for(let j=3;j>=0;j--){
- let ticks=''
- for(let i=0;i<29;i++)ticks+='<path d="M'+(18+i*5)+' '+(8+(18+i*5)*.52)+'v8" stroke="'+(j===1?'#537914':'#96b59a')+'" opacity=".6"/>'
- plates+='<g transform="translate(375,'+(190+j*57)+')"><path d="M-200 0V18Q-200 23 -190 28L-15 119Q0 127 15 119L190 28Q200 23 200 18V0Z" fill="'+(j===1?'url(#hi)':'url(#side)')+'" stroke="#bbf497" stroke-opacity=".5"/><path d="M-192 -7L-15 -99Q0 -107 15 -99L192 -7Q208 0 192 8L15 100Q0 108 -15 100L-192 8Q-208 0 -192 -7Z" fill="'+(j===1?'url(#hi)':'url(#top)')+'" stroke="'+(j===0?'#cfefbe':'#85ac83')+'" stroke-width="1.3"/><g transform="scale(1 .52) rotate(45)"><rect x="-128" y="-128" width="256" height="256" rx="10" fill="url(#net)" stroke="#ddffaa" stroke-opacity=".39"/></g><g transform="translate(-181,15)">'+ticks+'</g><g fill="'+(j===1?'#284900':'#caff61')+'"><circle cx="137" cy="44" r="3"/><circle cx="149" cy="38" r="3"/><circle cx="161" cy="32" r="3"/></g></g>'
-}
-art.innerHTML='<svg viewBox="0 0 750 550" fill="none"><defs><linearGradient id="top" x2=".85" y2="1"><stop stop-color="#779778"/><stop offset=".42" stop-color="#263f34"/><stop offset=".8" stop-color="#0c1515"/><stop offset="1" stop-color="#355139"/></linearGradient><linearGradient id="side"><stop stop-color="#395746"/><stop offset=".46" stop-color="#14201b"/><stop offset=".5" stop-color="#34493c"/><stop offset=".55" stop-color="#0a130e"/><stop offset="1" stop-color="#283b2a"/></linearGradient><linearGradient id="hi"><stop stop-color="#74b011"/><stop offset=".5" stop-color="#e2ff8a"/><stop offset="1" stop-color="#91ea1f"/></linearGradient><pattern id="net" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" stroke="#c7f4c4" opacity=".26"/></pattern><filter id="blur"><feGaussianBlur stdDeviation="23"/></filter></defs><g stroke="#91bb83" opacity=".35">'+wires+'</g><ellipse cx="375" cy="308" rx="210" ry="94" fill="#a2ff20" opacity=".28" filter="url(#blur)"/>'+plates+'<g transform="translate(375 190) scale(1 .52) rotate(-30)" stroke="#c4fe43" stroke-width="23"><path d="M0 -74V74M-74 0H74M-52 -52L52 52M-52 52L52 -52"/></g></svg>'
 
 deep()
 
@@ -204,7 +212,7 @@ function marketPreview(){
    html+='<rect x="'+left+'" y="'+(h-23-v*1.9)+'" width="'+bw+'" height="'+v*1.9+'" fill="'+col+'" opacity=".45"/>'
    if(i>=4)ma+=(i===4?'M':' L')+x(i)+' '+y(closes.slice(i-4,i+1).reduce((a,b)=>a+b)/5)
   })
-  if(w>310)html+='<path d="'+ma+'" stroke="#f4c379" stroke-width="1.45" fill="none" stroke-linejoin="round"/>'
+  html+='<path d="'+ma+'" stroke="#f4c379" stroke-width="1.45" fill="none" stroke-linejoin="round"/>'
   svg.innerHTML=html+'<g id="cross"></g>'
   show(+slider.value)
  }
@@ -233,6 +241,7 @@ function marketPreview(){
  slider.onclick=e=>{if(e.detail)point(e)}
  slider.onpointerleave=e=>{if(e.pointerType==='mouse'&&document.activeElement!==slider)show(35)}
  new ResizeObserver(layout).observe(svg)
+ document.fonts?.ready.then(layout)
  layout()
 }
 marketPreview()

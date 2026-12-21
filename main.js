@@ -1,3 +1,4 @@
+const $=s=>document.querySelector(s)
 const items={
 winter:['HIBI · 눈 내리는 밤','웹','반응형 웹 · 계절 테마 · 사운드','hibi-winter.webp','오늘의 일진과 환율을 읽는 동안 달 앞으로 산타가 지나갑니다. AI로 만든 겨울 풍경 위에 눈과 조명을 코드로 더하고, 글자와 버튼이 있는 곳은 눈이 피해 가도록 했어요. 5초 미리보기는 무음입니다. 실제 사이트에서는 캐롤 세 곡을 듣거나 눈과 음악을 각각 끌 수 있어요.','hibi-winter.mp4','00:05'],
 sales:['순매출 대시보드','웹','매출·환불 분석 · CSV 자동 집계','sales-preview.webp','매출 14,709,600원에서 환불을 빼면 얼마가 남을까요? 가상 거래 264건을 담은 CSV로 채널을 바꾸고, 환불이 큰 거래와 상품별 순매출을 확인하는 과정을 보여 드려요. 화면의 숫자는 시연용 데이터입니다.','sales-demo.mp4','00:40'],
@@ -17,43 +18,105 @@ run:['After Dark','비주얼','스포츠 캠페인 · 키 비주얼','run.webp',
 order:['소복 주문서','웹','견적 자동화 · 모바일 주문서','','옵션별 금액과 상담 항목을 나눠 표시합니다. 주문 문구를 복사해 볼 수 있고, 실제 결제나 예약은 이루어지지 않습니다.'],
 reel:['HIBI Showreel','영상','영상 편집 · 모션 · 사운드','run.webp','세 가지 AI 캠페인 스틸과 두 편의 모션 작업을 한 흐름으로 편집했습니다. 자체 합성한 소리가 포함됩니다.','reel.mp4','00:16']};
 
-const $=s=>document.querySelector(s),dlg=$('dialog'),ids=['winter','moru','sales','trustflow','onde-tide','ax-factory','pulse','room','linework','cake','run','onde','layout','margin','shortstudio','order','reel'];
 const theme=$('#theme');
 function skin(light){
  document.documentElement.classList.toggle('light',light)
- theme.textContent=light?'☾':'☼'
  theme.setAttribute('aria-label',light?'어두운 테마로 변경':'밝은 테마로 변경')
  try{localStorage.setItem('hibi-light',light?'1':'0')}catch{}
 }
 let light=false;try{light=localStorage.getItem('hibi-light')==='1'}catch{}
 skin(light);theme.onclick=()=>skin(!document.documentElement.classList.contains('light'))
-const scenes=[['run','AFTER<br>DARK','부산의 밤을 달리다','스포츠 캠페인'],['onde','ONDE','유리와 물빛 사이','향수 캠페인'],['room','SLOW<br>LIGHT','햇살이 머무는 오후의 방','공간 디자인']]
+const dlg=$('#project'),inquiry=$('#inquiry')
+const ids=['moru','onde-tide','pulse','winter','trustflow','room','linework','run','ax-factory','sales','onde','shortstudio','cake','layout','order','margin','reel']
+const sceneList=[
+ ['run','AFTER<br>DARK','스포츠 캠페인','부산의 밤을 달리다','부산의 밤바다를 달리는 주황색 재킷의 러너'],
+ ['onde','ONDE','향수 캠페인','유리와 물빛 사이','푸른 물결 사이 빛을 받는 ONDE 향수병'],
+ ['room','SLOW<br>LIGHT','공간 비주얼','햇살이 머무는 오후의 방','긴 그림자가 드리운 따뜻한 오후의 거실']
+]
+const arrow='<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
+for(const id of ['#prev','#next','#work-prev','#work-next'])$(id).innerHTML=arrow
 let current=0
 function feature(n){
- current=(n+3)%3
- const [k,title,story,type]=scenes[current]
- $('#scene').src=items[k][3];$('#scene').alt=items[k][2];$('h1').innerHTML=title
- $('#caption').textContent=type+'　/　'+story
- $('#num').textContent='0'+(current+1);$('.track div').style.transform='translateX('+current*100+'%)'
- Array.from($('#slides').children).forEach((b,j)=>b.setAttribute('aria-pressed',current===j))
- $('#view').onclick=()=>openWork(k)
+ current=(n+sceneList.length)%sceneList.length
+ const [key,title,kind,caption,alt]=sceneList[current]
+ const hero=$('.hero')
+ hero.dataset.scene=key
+ $('#scene').src=items[key][3]
+ $('#scene').alt=alt
+ $('h1').innerHTML=title
+ $('#caption').innerHTML=kind+'<span></span>'+caption
+ $('#num').textContent='0'+(current+1)
+ $('.track div').style.transform='translateX('+current*100+'%)'
+ Array.from($('#slides').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',current===i))
+ $('#view').onclick=()=>openWork(key)
 }
-scenes.forEach(([k],j)=>{const b=document.createElement('button');b.innerHTML='<img src="'+items[k][3]+'" alt="'+items[k][0]+'">';b.onclick=()=>feature(j);$('#slides').append(b)})
-$('#prev').onclick=()=>feature(current-1);$('#next').onclick=()=>feature(current+1);feature(0)
+sceneList.forEach(([key],i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<img src="'+items[key][3]+'" fetchpriority="low" alt="'+items[key][0]+'">'
+ b.onclick=()=>feature(i)
+ $('#slides').append(b)
+})
+$('#prev').onclick=()=>feature(current-1)
+$('#next').onclick=()=>feature(current+1)
+feature(0)
+$('.hero').addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();feature(current+(e.key==='ArrowLeft'?-1:1))}
+})
+let touch
+$('.hero').addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true})
+$('.hero').addEventListener('touchend',e=>{
+ if(!touch)return
+ const end=e.changedTouches[0],dx=end.clientX-touch.clientX,dy=end.clientY-touch.clientY
+ if(Math.abs(dx)>54&&Math.abs(dx)>Math.abs(dy)*1.6)feature(current+(dx<0?1:-1))
+ touch=null
+},{passive:true})
+
+let category='전체',expanded=false
+const firstPage=6
+const candidates=()=>ids.filter(key=>category==='전체'||items[key][1]===category)
+function filterWorks(){
+ const list=candidates()
+ for(const btn of $('.filters').children)btn.setAttribute('aria-pressed',category===btn.textContent)
+ for(const card of $('#projects').children){
+  const i=list.indexOf(card.dataset.key)
+  card.hidden=i<0||(category==='전체'&&!expanded&&i>=firstPage)
+ }
+ $('sup').textContent=list.length
+ const more=$('#more')
+ more.hidden=category!=='전체'
+ more.setAttribute('aria-expanded',expanded)
+ more.innerHTML=expanded?'대표작 6개만 보기 <span>↑</span>':'나머지 '+(ids.length-firstPage)+'개 더 보기 <span>＋</span>'
+}
 for(const filter of ['전체','영상','비주얼','웹']){
- const btn=document.createElement('button');btn.textContent=filter;btn.setAttribute('aria-pressed',filter==='전체')
- btn.onclick=()=>{
-  for(const b of $('.filters').children)b.setAttribute('aria-pressed',b===btn)
-  for(const c of $('#projects').children)c.hidden=filter!=='전체'&&items[c.dataset.key][1]!==filter
-  $('sup').textContent=$('#projects').querySelectorAll(':not([hidden]).card').length
- };$('.filters').append(btn)
+ const btn=document.createElement('button')
+ btn.textContent=filter
+ btn.onclick=()=>{category=filter;filterWorks()}
+ $('.filters').append(btn)
 }
 for(const key of ids){
- const [title,kind,desc,pic,info,video,duration]=items[key],card=document.createElement('button')
- card.className='card';card.dataset.key=key
- card.innerHTML='<div class="thumb '+key+'"><img loading="lazy" src="'+(pic||key+'.webp')+'" alt="">'+(video?'<small><i></i>'+duration+'</small>':kind==='웹'?'<small>직접 체험 ↗</small>':'')+'</div><b>'+title+'</b><em>'+desc+'</em>'
- card.onclick=()=>openWork(key);$('#projects').append(card)
+ const [title,kind,desc,pic,,video,duration]=items[key]
+ const card=document.createElement('button')
+ card.className='card'
+ card.dataset.key=key
+ card.setAttribute('aria-haspopup','dialog')
+ const badge=video?'<i></i>'+duration:kind==='웹'?'직접 체험 ↗':''
+ card.innerHTML='<div class="thumb '+key+'"><img loading="lazy" decoding="async" src="'+(pic||key+'.webp')+'" alt="">'+(badge?'<small>'+badge+'</small>':'')+'</div><b>'+title+'</b><em>'+desc+'</em>'
+ card.onclick=()=>openWork(key)
+ $('#projects').append(card)
 }
+$('#more').onclick=()=>{
+ expanded=!expanded;filterWorks()
+ if(expanded){
+  const first=$('#projects').children[firstPage]
+  first.focus({preventScroll:true})
+  if(first.getBoundingClientRect().bottom>innerHeight)first.scrollIntoView({block:'start'})
+ }
+ else{
+  $('.filters button').focus({preventScroll:true})
+  $('#work').scrollIntoView()
+ }
+}
+filterWorks()
 const bg=new Audio(),play=$('#mPlay'),menu=$('#mMenu'),panel=$('#mPanel'),track=$('#track'),vol=$('#vol')
 let wanted=false,blocked=false
 bg.loop=true;bg.preload='none';bg.volume=.32
@@ -74,41 +137,162 @@ document.addEventListener('click',e=>{if(!e.target.closest('.music'))options(fal
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){options(false);menu.focus()}})
 track.onchange=()=>{bg.src=track.value+'.mp3';music()}
 vol.oninput=()=>bg.volume=Number(vol.value)/100
-function openWork(k){
- window.portfolioEvent?.('work',k)
- blocked=Boolean(items[k][5]);music()
-
- const [title,kind,desc,pic,info,video]=items[k];$('#title').textContent=title;dlg.dataset.kind=kind;
- $('#media').innerHTML=k==='linework'?'<iframe title="Linework" src="linework.html"></iframe>':video?'<video controls playsinline muted poster="'+pic+'" src="'+video+'"></video>':pic?'<img src="'+pic+'" alt="'+desc+'">':k==='order'?'<iframe title="소복 주문서" src="cake.html"></iframe>':'<div class="calc">'+['판매가 (원)','원가 (원)','수수료 (%)','배송비 (원)'].map((s,i)=>'<label>'+s+'<input type="number" min="0" step="any" value="'+[32000,12500,5,3000][i]+'"></label>').join('')+'<output aria-live="polite"></output></div>';
- $('#copy').innerHTML='<p>'+info+'</p><a href="#contact">이런 작업 문의하기 ↗</a><button onclick="share(this)">작품 링크 복사</button>';
- const extras={
-  winter:[['https://hibi89.pages.dev/','사이트 열기 ↗']],
-  sales:[['sales-demo.mp4','시연 크게 보기 ↗']],
-  trustflow:[['https://www.youtube.com/watch?v=qrVIldPMJK8','시연 영상 보기 ↗'],['https://devpost.com/software/hae-trustflow','Devpost 출품작 ↗']]
- }
- for(const [href,label] of extras[k]||[]){
-  const link=document.createElement('a')
-  Object.assign(link,{href,target:'_blank',rel:'noopener',textContent:label})
-  $('#copy').append(link)
- }
- if(k==='ax-factory')$('#copy').insertAdjacentHTML('beforeend','<a href="ax-factory.png" target="_blank" rel="noopener">원본 크게 보기 ↗</a>');if(k==='order')$('#copy').insertAdjacentHTML('beforeend','<a href="cake.html" target="_blank" rel="noopener">전체 화면으로 보기 ↗</a>');if(k==='linework')$('#copy').insertAdjacentHTML('beforeend','<a href="linework.html" target="_blank" rel="noopener">전체 화면으로 보기 ↗</a>');if(k==='margin'){const c=$('.calc');c.oninput=()=>{const [a,b,t,d]=[...c.querySelectorAll('input')].map(i=>i.valueAsNumber),p=a-b-d-Math.round(a*t/100);$('output').textContent=!Number.isFinite(p)||a<=0||Math.min(b,t,d)<0||t>100?'가격과 수수료를 확인해 주세요':p.toLocaleString('ko-KR')+'원 · '+(p/a*100).toFixed(1)+'%'};c.oninput()}
- if(!dlg.open)dlg.showModal();if(k==='winter')$('#media video').loop=true
- if(video)$("#media video").play().catch(()=>{});dlg.scrollTop=0;if(location.hash!=='#'+k)history.pushState({work:k},'','#'+k)
+const address=$('#address').textContent
+const inquiryIntro=$('#inquiry p').textContent
+const tips={
+ '웹':'자동화하고 싶은 일과 지금 쓰는 도구, 필요한 결과를 알려주세요. 예시 자료에서 개인 정보는 지워 주세요.',
+ '영상':'게시할 곳과 영상 길이, 마감일을 알려주세요. 참고 영상이나 갖고 계신 사진이 있다면 함께 보내주세요.',
+ '비주얼':'제품과 이미지를 사용할 곳, 원하는 분위기와 일정을 알려주세요. 참고할 이미지가 있으면 함께 보내주세요.'
 }
-const inquiry=$('#inquiry'),address=$('#address').textContent;
+const extras={
+ winter:[['https://hibi89.pages.dev/','사이트 열기']],
+ sales:[['sales-demo.mp4','시연 크게 보기']],
+ trustflow:[['https://www.youtube.com/watch?v=qrVIldPMJK8','시연 영상'],['https://devpost.com/software/hae-trustflow','Devpost 출품작']],
+ order:[['cake.html','전체 화면으로 보기']],
+ linework:[['linework.html','전체 화면으로 보기']]
+}
+function calculator(){
+ const c=$('.calc')
+ c.innerHTML=['판매가 (원)','원가 (원)','수수료 (%)','배송비 (원)'].map((label,i)=>'<label>'+label+'<input type="number" inputmode="decimal" min="0" step="any" value="'+[32000,12500,5,3000][i]+'"></label>').join('')+'<output aria-live="polite"></output>'
+ c.oninput=()=>{
+  const [a,b,t,d]=[...c.querySelectorAll('input')].map(i=>i.valueAsNumber)
+  const p=a-b-d-Math.round(a*t/100)
+  c.querySelector('output').textContent=![a,b,d,p].every(Number.isSafeInteger)||a<=0||Math.min(b,t,d)<0||t>100?'가격은 원 단위로, 수수료는 0~100%로 입력해 주세요.':p.toLocaleString('ko-KR')+'원 · '+(p/a*100).toFixed(1)+'%'
+ }
+ c.oninput()
+}
+let sequence=ids,active=null
+function renderWork(key){
+ window.portfolioEvent?.('work',key)
+ const [title,kind,desc,pic,info,video,duration]=items[key]
+ active=key
+ blocked=Boolean(video)
+ music()
+ $('#title').textContent=title
+ $('#project-type').textContent=desc+(duration?'  /  '+duration:'')
+ dlg.dataset.kind=kind
+ const embed=key==='linework'||key==='order'
+ dlg.classList.toggle('embedded',embed)
+ const media=$('#media')
+ media.innerHTML=embed?'<iframe title="'+title+'" src="'+(key==='linework'?'linework':'cake')+'.html"></iframe>':
+  video?'<video controls playsinline muted poster="'+pic+'" src="'+video+'" aria-label="'+title+'"></video>':
+  pic?'<img src="'+pic+'" alt="'+desc+'">':'<div class="calc"></div>'
+ if(key==='margin')calculator()
+ const details=$('#copy')
+ details.innerHTML='<p>'+info+'</p><div class="related"></div><div class="project-links"><a href="#contact" class="pill" aria-haspopup="dialog">이런 작업 문의하기 <span>↗</span></a><button class="copy-url">작품 링크 복사</button></div>'
+ const links=extras[key]||(!video&&pic?[[pic,'원본 크게 보기']]:[])
+ for(const [href,label] of links){
+  const a=document.createElement('a')
+  Object.assign(a,{href,target:'_blank',rel:'noopener',textContent:label+' ↗'})
+  $('.related').append(a)
+ }
+ $('.copy-url').onclick=e=>share(e.currentTarget,key)
+ $('#position').textContent=String(sequence.indexOf(key)+1).padStart(2,'0')+'   /   '+String(sequence.length).padStart(2,'0')
+ if(!dlg.open)dlg.showModal()
+ if(key==='winter')$('#media video').loop=true
+ if(video)$('#media video').play().catch(()=>{})
+ dlg.scrollTop=0
+}
+function page(key,from=null){
+ const hash='#'+key
+ if(location.hash!==hash){
+  const replace=dlg.open||inquiry.open
+  const state={hibi:true,from}
+  if(replace&&history.state?.hibi!==true)state.hibi=false
+  history[replace?'replaceState':'pushState'](state,'',hash)
+ }
+ sync()
+}
+function openWork(key){
+ if(!ids.includes(key))return
+ sequence=candidates()
+ if(!sequence.includes(key))sequence=ids
+ page(key)
+}
+function browse(offset){
+ const index=(sequence.indexOf(active)+offset+sequence.length)%sequence.length
+ page(sequence[index])
+}
+$('#work-prev').onclick=()=>browse(-1)
+$('#work-next').onclick=()=>browse(1)
+dlg.addEventListener('keydown',e=>{
+ if(e.target.closest('video,input,iframe'))return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();browse(e.key==='ArrowLeft'?-1:1)
+ }
+})
+$('.close-project').onclick=()=>dlg.close()
+$('#inquiry .close').onclick=()=>inquiry.close()
 $('#copy-mail').onclick=async()=>{
  try{await navigator.clipboard.writeText(address);window.portfolioEvent?.('copy');$('#mail-status').textContent='이메일 주소를 복사했어요.'}
- catch{const range=document.createRange();range.selectNodeContents($('#address'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);$('#mail-status').textContent='위 주소를 선택했어요. 직접 복사해 주세요.'}
-};
-inquiry.onclose=()=>{if(location.hash==='#contact')history.replaceState(null,'',location.pathname+location.search);$('#mail-status').textContent=''};
-inquiry.onclick=e=>{const r=inquiry.getBoundingClientRect();if(e.target===inquiry&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))inquiry.close()};
-function sync(){const k=location.hash.slice(1);
- if(k==='contact'){if(dlg.open)dlg.close();if(!inquiry.open){inquiry.showModal();window.portfolioEvent?.('inquiry')}return}
- if(inquiry.open)inquiry.close();
-if(ids.includes(k))openWork(k);else if(dlg.open)dlg.close()}
-dlg.onclose=()=>{if(dlg.open)return;$('#media').replaceChildren();blocked=false;music();if(ids.includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname)};
-dlg.onclick=e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()};
-async function share(btn){const url='https://hibi89.github.io'+(dlg.open?'/'+location.hash:'');try{await navigator.clipboard.writeText(url);btn.textContent='링크 복사 완료';setTimeout(()=>btn.textContent=btn.id?'포트폴리오 링크 복사':'작품 링크 복사',1600)}catch{prompt('링크 복사',url)}}
-window.addEventListener('hashchange',sync);sync()
+ catch{
+  const range=document.createRange(),sel=getSelection()
+  range.selectNodeContents($('#address'));sel.removeAllRanges();sel.addRange(range)
+  $('#mail-status').textContent='위 주소를 선택했어요. 직접 복사해 주세요.'
+ }
+}
+function restore(){
+ if(history.state?.hibi)history.back()
+ else history.replaceState(null,'',location.pathname+location.search)
+}
+inquiry.onclose=()=>{
+ if(inquiry.open)return
+ $('#mail-status').textContent=''
+ if(location.hash==='#contact')restore()
+}
+dlg.onclose=()=>{
+ if(dlg.open)return
+ $('#media').replaceChildren()
+ active=null;blocked=false;music()
+ if(ids.includes(location.hash.slice(1)))restore()
+}
+function sync(){
+ const key=location.hash.slice(1)
+ if(key==='contact'){
+  if(dlg.open)dlg.close()
+  if(!inquiry.open){
+   const from=history.state?.from,work=ids.includes(from)?items[from]:null
+   $('#inquiry-title').textContent=work?work[0]+' 작업 문의':'작업 문의'
+   $('#inquiry p').textContent=work?tips[work[1]]:inquiryIntro
+   inquiry.showModal();window.portfolioEvent?.('inquiry')
+  }
+  return
+ }
+ if(inquiry.open)inquiry.close()
+ if(ids.includes(key)){
+  if(!sequence.includes(key))sequence=ids
+  if(active!==key||!dlg.open)renderWork(key)
+ }else if(dlg.open)dlg.close()
+}
+document.addEventListener('click',e=>{
+ if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return
+ const a=e.target.closest('a[href^="#"]')
+ if(!a)return
+ const k=a.hash.slice(1)
+ if(k==='contact'){e.preventDefault();page(k,active)}
+ else if(ids.includes(k)){
+  e.preventDefault()
+  openWork(k)
+  // Only an explicit request to play the showreel starts it with sound.
+  if(k==='reel')$('#media video').muted=false
+ }
+})
+async function share(btn,key=''){
+ const url='https://hibi89.github.io/'+(key?'#'+key:'')
+ try{
+  await navigator.clipboard.writeText(url)
+  btn.textContent='링크 복사 완료'
+  setTimeout(()=>btn.textContent=key?'작품 링크 복사':'포트폴리오 링크 복사',1600)
+ }catch{prompt('링크 복사',url)}
+}
+$('#share').onclick=e=>share(e.currentTarget)
+window.addEventListener('hashchange',sync)
+sync()
 
-
+function headerTone(){
+ const limit=$('.hero').clientHeight-$('.top').offsetHeight
+ $('.top').classList.toggle('past',scrollY>Math.min(64,limit))
+}
+addEventListener('scroll',headerTone,{passive:true})
+addEventListener('pageshow',headerTone)
+headerTone()

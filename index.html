@@ -1,45 +1,115 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HIBI — 영상 편집 · 모션 디자인 · 웹</title>
-<meta name="description" content="HIBI의 영상 편집, 모션 그래픽, 브랜드 비주얼과 웹 작업 모음. 16초 쇼릴과 인터랙티브 데모를 살펴보세요.">
-<meta property="og:image" content="https://hibi89.github.io/run.png"><meta property="og:title" content="HIBI — Motion & Design"><meta property="og:description" content="영상부터 웹까지, 16초 쇼릴과 작업 모음"><meta name="theme-color" content="#101113">
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIBI — 영상·디자인과 AX 개발</title>
+<meta name="description" content="HIBI의 16초 쇼릴과 제품 광고, 모션 그래픽, 브랜드 비주얼, 직접 써 볼 수 있는 웹과 업무 자동화 프로젝트를 만나보세요.">
+<link rel="canonical" href="https://hibi89.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hibi89.github.io/">
+<meta property="og:image" content="https://hibi89.github.io/motion-cover.jpg">
+<meta property="og:image:alt" content="HIBI After Dark · 부산의 밤을 달리는 러닝 캠페인">
+<meta property="og:title" content="HIBI — Motion, Design &amp; AX">
+<meta property="og:description" content="16초 쇼릴부터 직접 써 보는 업무 자동화까지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0d">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="studio.css?v=9">
-<body>
+<link rel="preload" href="p.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{document.documentElement.classList.toggle('light',localStorage.getItem('hibi-light')==='1')}catch{}</script>
+<link rel="stylesheet" href="common.css?v=1">
+<link rel="stylesheet" href="studio.css?v=10">
+</head>
+<body class="studio" id="top">
 <a href="#work" class="skip">작업 목록으로 이동</a>
-<header class="top"><a class="logo" href="#" aria-label="HIBI 처음으로"><img src="mark.svg" alt="">HIBI</a>
-<nav><a class="domain" aria-current="page" href="#work">영상·디자인</a><a class="domain" href="backend.html">AX Engineer</a><a class="domain global-service" href="https://hibi-automation.pages.dev/" hreflang="en" data-en="Services" title="Services · English">해외 수주</a><a class="domain" href="backend.html#history">히스토리</a><a href="#about">소개</a><button onclick="openWork('reel')"><i></i>쇼릴</button></nav>
+<header class="top">
+<a class="logo" href="#top" aria-label="HIBI 처음으로"><img src="mark.svg" alt="">HIBI</a>
+<nav id="site-nav" aria-label="주요 메뉴">
+<a class="domain" aria-current="page" href="#work">영상·디자인</a>
+<a class="domain" href="backend.html">AX Engineer</a>
+<a class="domain" href="backend.html#history">히스토리</a>
+<a href="#about">소개</a>
+<a class="domain global-service" href="https://hibi-automation.pages.dev/" hreflang="en" lang="en">Services (EN)</a>
+</nav>
 <div class="tools"><div class="music"><button id="mPlay" aria-pressed="false" aria-label="배경음악 재생">♫ <span>Music</span></button><button id="mMenu" aria-expanded="false" aria-label="곡 선택 및 음량" aria-controls="mPanel">⌄</button>
 <div id="mPanel" hidden><label>배경음악<select id="track"><option value="03-We-Wish-You" data-short="We Wish">We Wish You a Merry Christmas</option><option value="01-Moonlit-Cabin" data-short="달빛 산장">달빛 산장 · 캐롤</option><option value="02-Sleigh-Swing" data-short="루돌프">루돌프의 스윙 · 캐롤</option><option value="current">Current · 라운지</option><option value="glade">Glade · 피아노</option><option value="dusk">Dusk · 그루브</option></select></label><label>음량<input type="range" id="vol" min="0" max="100" value="32"></label><div role="status" id="mStatus">재생 버튼을 눌러 주세요.</div></div></div>
-<button id="theme"  aria-label="밝은 테마로 변경"></button><a href="#contact" class="pill" aria-haspopup="dialog">작업 문의 <span>↗</span></a></div></header>
-<main><section class="hero" aria-label="대표 프로젝트">
+<button id="theme" aria-label="밝은 테마로 변경"></button>
+<a href="#contact" class="pill" aria-haspopup="dialog">작업 문의 <span aria-hidden="true">↗</span></a>
+<button id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"></button>
+</div></header>
+<main>
+<section class="hero" aria-label="대표 프로젝트" aria-roledescription="슬라이드" data-scene="run">
 <button hidden type="button" id="crystal-toggle" aria-label="눈결정 효과" aria-pressed="false">
 <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
 <path id="branch" d="M12 1v22M9 4l3 3 3-3M9 20l3-3 3 3"/><use href="#branch" transform="rotate(60 12 12)"/><use href="#branch" transform="rotate(120 12 12)"/>
 </svg></button>
-<img id="scene" src="run.webp" fetchpriority="high" alt="">
-<div class="lead" aria-live="polite">
-<div class="eyebrow"><b></b> FEATURED WORK</div>
-<h1>AFTER<br>DARK</h1><p id="caption"></p>
-<button id="view">프로젝트 보기 <span>↗</span></button></div>
-<div class="rail"><div class="steps"><button aria-label="이전 대표작" id="prev">←</button><button aria-label="다음 대표작" id="next">→</button><strong id="num">01</strong><div class="track"><div></div></div>03</div>
-<div id="slides"></div></div></section>
-<section id="work"><div class="row"><h2>Selected Work<sup>17</sup></h2><div class="filters" role="group" aria-label="분야 선택"></div></div><div id="projects"></div></section>
-<section id="about"><div><h2>About HIBI</h2><small>BUSAN, KR &nbsp; / &nbsp; MOTION & DESIGN</small></div>
-<div><h3>부산에서 영상과 웹을 만드는 HIBI입니다.</h3><p>제품을 알리는 짧은 광고부터 고객이 직접 견적을 계산하는 웹 도구까지 만듭니다. 영상에서는 제품이 가장 잘 보이는 순간을, 웹에서는 고객이 다음 행동을 쉽게 찾는 흐름을 중요하게 생각해요.</p><p>여기 소개한 작품은 직접 운영하는 사이트와 해커톤 출품작, 개인 콘셉트 및 시연용 프로젝트입니다. AI 이미지를 활용한 작품은 상세 설명에 제작 방식을 적었습니다.</p></div></section></main>
-<footer><strong><a href="#contact" aria-haspopup="dialog">작업 문의</a></strong><a href="mailto:godls5898@gmail.com">godls5898@gmail.com</a><a href="https://kmong.com/@hibi89" target="_blank" rel="noopener">크몽 프로필</a><button id="share" onclick="share(this)">포트폴리오 링크 복사</button></footer>
-<dialog aria-labelledby="title"><header><h3 id="title"></h3><button aria-label="닫기" onclick="dlg.close()">×</button></header><div id="media"></div><div id="copy"></div></dialog>
+<img id="scene" src="run.webp" fetchpriority="high" alt="부산의 밤바다를 달리는 주황색 재킷의 러너">
+<div class="lead">
+<div class="eyebrow"><b></b> HIBI &nbsp;/&nbsp; MOTION &amp; DESIGN</div>
+<div aria-live="polite" aria-atomic="true"><h1>AFTER<br>DARK</h1><p id="caption">부산의 밤을 달리다</p></div>
+<div class="hero-actions">
+<a class="pill" href="#reel" aria-haspopup="dialog"><i></i>쇼릴 재생 <small>00:16</small></a>
+<button id="view" aria-haspopup="dialog">작품 보기 <span aria-hidden="true">↗</span></button>
+</div></div>
+<div class="rail">
+<div class="steps"><button aria-label="이전 대표작" id="prev"></button><button aria-label="다음 대표작" id="next"></button>
+<strong id="num">01</strong><div class="track"><div></div></div>03</div>
+<div id="slides" role="group" aria-label="대표작 선택"></div>
+</div>
+</section>
+<section id="work" aria-labelledby="work-heading">
+<div class="row">
+<h2 id="work-heading">Selected Work<sup>17</sup></h2>
+<div class="filters" role="group" aria-label="분야 선택"></div></div>
+<div id="projects"></div>
+<button id="more" type="button" aria-controls="projects" aria-expanded="false">작품 더 보기</button>
+</section>
+<section class="engineering" aria-label="AX 개발">
+<div class="art" aria-hidden="true"></div>
+<div class="bridge">
+<div class="eyebrow"><b></b> HIBI &nbsp;/&nbsp; AUTOMATION</div>
+<h2>AX Engineer<span>.</span></h2>
+<p>발주서와 입고 내역을 대조하고, 사내 문서에서 답을 찾습니다. 예시 데이터로 다섯 가지 업무 도구를 직접 써 보세요.</p>
+<a href="backend.html" class="pill">AX 프로젝트 보기 <span aria-hidden="true">→</span></a>
+</div>
+</section>
+<section id="about">
+<div><div class="eyebrow"><b></b> ABOUT HIBI &nbsp;/&nbsp; BUSAN, KR</div>
+<h2>영상과 웹을 만드는<br>HIBI입니다<span>.</span></h2></div>
+<div><p>제품을 소개하는 짧은 광고부터 고객이 직접 견적을 계산하는 주문서까지 만듭니다. 영상은 첫 장면에 무엇을 담을지, 웹은 보는 사람이 다음에 무엇을 할지부터 생각해요.</p>
+<p>직접 운영하는 사이트와 해커톤 출품작, 개인 콘셉트 작업을 모았습니다. AI로 만든 이미지나 가상 데이터를 쓴 경우 작품 설명에서 확인하실 수 있어요.</p>
+<div class="about-links"><a href="backend.html#history">작업 히스토리 ↗</a><a href="https://frozen-lightening.pages.dev/">AX 개발 포트폴리오 ↗</a></div>
+</div></section>
+</main>
+<footer>
+<strong><a href="#contact" aria-haspopup="dialog">작업 문의 <span aria-hidden="true">↗</span></a></strong>
+<button class="foot-mail" aria-label="이메일 주소 복사">godls5898@gmail.com</button>
+<a href="https://kmong.com/@hibi89" target="_blank" rel="noopener">크몽 ↗</a>
+<a href="https://www.linkedin.com/in/haein-lee-68ab97456/" target="_blank" rel="noopener">LinkedIn ↗</a>
+<button id="share">포트폴리오 링크 복사</button>
+<a class="back-top" href="#top" aria-label="맨 위로">↑</a>
+</footer>
+<dialog id="project" aria-labelledby="title">
+<header><div><div id="project-type"></div><h2 id="title"></h2></div>
+<button type="button" aria-label="닫기" class="close-project">×</button></header>
+<div class="project-body"><div id="media"></div><div id="copy"></div></div>
+<div class="pager"><button id="work-prev" aria-label="이전 작품"></button><span id="position"></span><button id="work-next" aria-label="다음 작품"></button></div>
+</dialog>
 <dialog id="inquiry" aria-labelledby="inquiry-title">
-<button class="close" type="button" aria-label="문의창 닫기" onclick="inquiry.close()">×</button>
+<button class="close" type="button" aria-label="문의창 닫기">×</button>
 <h2 id="inquiry-title">작업 문의</h2>
-<p>원하시는 작업과 희망 일정을 알려주세요. 참고 자료나 예산이 있다면 함께 보내주세요.</p>
+<p>원하시는 작업과 희망 일정을 알려주세요. 참고할 영상이나 사이트가 있다면 링크도 함께 보내주세요.</p>
 <span id="address">godls5898@gmail.com</span>
 <div class="actions"><button type="button" id="copy-mail">주소 복사</button></div>
 <span role="status" id="mail-status"></span>
-<a class="alt" href="https://kmong.com/@hibi89" target="_blank" rel="noopener">크몽에서 문의하기</a>
+<a class="alt" href="https://kmong.com/@hibi89" target="_blank" rel="noopener">크몽에서 문의하기 ↗</a>
 </dialog>
-<style>.pf-count{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:0 5%;padding:20px 0 32px;border-top:1px solid #8884;font-size:13px;line-height:1.65}.pf-count span{font:600 12px monospace;letter-spacing:.08em}.pf-count b{font-size:15px;letter-spacing:0;margin-left:4px}.pf-count details{max-width:460px;text-align:right}.pf-count summary{cursor:pointer;opacity:.8}.pf-count button{color:inherit;text-decoration:underline;background:none;border:0;cursor:pointer;font-size:inherit}</style>
+
+<canvas hidden id="crystals" aria-hidden="true"></canvas>
 <script src="portfolio-stats.js?v=2"></script>
-<script src="main.js?v=pf1studio7"></script><canvas hidden id="crystals" aria-hidden="true"></canvas>
-<script src="crystals.js?v=1"></script></body></html>
-
-
+<script src="chip.js?v=1"></script>
+<script src="main.js?v=8"></script>
+<script src="common.js?v=1"></script>
+<script src="crystals.js?v=2"></script>
+</body>
+</html>

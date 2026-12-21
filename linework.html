@@ -1,35 +1,142 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linework • Production & margin</title>
+<link rel="icon" href="mark.svg">
 <style>
+[hidden]{display:none!important}
 *{box-sizing:border-box}body{margin:auto;padding:clamp(15px,4vw,55px);max-width:1200px;background:#f1f3f7;color:#182744;font:15px/1.45 "Segoe UI",Arial,sans-serif}header,nav,section,.pair{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid #cbd4e1;padding-bottom:16px}header b{letter-spacing:2px}b i{color:#324bd2}small,label,p{color:#50617c}h1{letter-spacing:-.045em;font-size:clamp(28px,5vw,48px);margin:28px 0 2px}h2{font-size:18px;margin:0}p{margin:4px 0 16px}input,select,button{font:inherit;border:1px solid #cdd6e2;padding:7px;border-radius:7px;color:#1c4098;background:white;max-width:100%}label{font-size:13px;display:grid;gap:4px}button{cursor:pointer;padding:8px 13px}button.primary{background:#2443cc;color:white}nav{justify-content:start;margin:20px 0}article,main,details{background:white;padding:20px;border-radius:15px;border:1px solid #e0e6ef}section{align-items:stretch}article{flex:1;min-width:165px}article:first-child{background:#182d57;color:white;flex:1.25}strong{font-size:clamp(26px,4vw,39px);display:block;letter-spacing:-.04em}article span{font-size:13px}main,details{margin-top:16px}.bars{display:flex;align-items:flex-end;height:182px;gap:3%;border-bottom:1px solid #ccd5e0;background:repeating-linear-gradient(0deg,#ebeff5 0 1px,transparent 1px 25%);margin:32px 0 30px;position:relative}.bar{flex:1;position:relative;background:#3555cf;border-radius:5px 5px 0 0;max-width:100px}.bar small,.bar b{position:absolute;text-align:center;width:100%;font-size:12px;white-space:nowrap}.bar b{top:-21px}.bar small{bottom:-23px}.miss{background:#e58548}.line{position:absolute;width:100%;border-top:2px dashed #65748a;pointer-events:none}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid #e4e9f2}th{color:#486080;font-size:13px}td:first-child,th:first-child{text-align:left}td input{width:94px;text-align:right}td:first-child input{width:145px}.bad{color:#b44711}summary{font-weight:600;cursor:pointer}details p{margin-top:12px}footer{margin:20px 0;color:#55647f;font-size:13px}#note{color:#9a381b} @media(max-width:500px){article:first-child{min-width:100%}article{min-width:115px;padding:13px}.bar b,.bar small{font-size:10px}main,details{padding:13px}}
-body{background:#f5f6fa}article,main,details{box-shadow:0 4px 20px #18274408}html.dark body{background:#101723;color:#f5f6ff}.dark :is(article,main,details,input,select,button){background:#1a2538;color:#edf2ff;border-color:#38465c}.dark :is(p,small,label,th,footer){color:#bac9e3}.dark :is(.bad,#note){color:#ffae80}.dark .bars{background:none}.dark .bar:not(.miss){background:#708fff}.dark td,.dark th{border-color:#394359}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ec9251}html.dark{color-scheme:dark}</style><body><script>try{document.documentElement.classList.toggle("dark",localStorage.getItem("hibi-light")==="1")}catch{}</script>
-<header><b><i>///</i> LINEWORK</b><small>HIBI &nbsp; / &nbsp; Interactive sample</small></header>
-<h1>Production & margin</h1><p>Fictional factory data · EUR · 2026</p>
-<nav><label>Month<select id="month"><option value="">All months</option></select></label><label>From<input type="date" id="start"></label><label>Through<input type="date" id="end"></label><label>Target margin (%)<input type="number" min="0" max="100" id="goal" value="25"></label><button id="reset">Reset demo</button></nav>
+body{background:#f5f6fa}article,main,details{box-shadow:0 4px 20px #18274408}html.dark body{background:#101723;color:#f5f6ff}.dark :is(article,main,details,input,select,button){background:#1a2538;color:#edf2ff;border-color:#38465c}.dark :is(p,small,label,th,footer){color:#bac9e3}.dark :is(.bad,#note){color:#ffae80}.dark .bars{background:none}.dark .bar:not(.miss){background:#708fff}.dark td,.dark th{border-color:#394359}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ec9251}html.dark{color-scheme:dark}
+a{color:inherit;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible,.scroll:focus-visible{outline:3px solid #ec9251;outline-offset:2px}
+[hidden]{display:none!important}nav{align-items:flex-end}nav input,nav select{min-height:40px;font-size:15px}td input{min-width:100px}td button{font-size:14px}button:not(:disabled):hover{border-color:currentColor}button:disabled{opacity:.58;cursor:not-allowed}
+article{overflow-wrap:anywhere}input[aria-invalid=true]{border-color:#a43712;box-shadow:inset 0 0 0 1px #a43712}#row-note:not(:empty){color:#9a381b;margin:10px 0}.dark #row-note:not(:empty){color:#ffae80}
+.dark [aria-invalid=true]{border-color:#ffae80}.dark b i{color:#89acff}.dark article:first-child,.dark button.primary{background:#2748a6;color:#fff}.dark .line{border-color:#bdd1ed}.dark header{border-color:#394359}
+.bars{gap:0;margin:18px 0 35px}.slot{height:100%;position:relative;flex:1}.slot .bar{position:absolute;left:50%;transform:translateX(-50%);width:75%;max-width:100px}.slot small,.bar b{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap}.slot small{bottom:-23px}.bar b{width:auto;top:-23px;background:#fff;border-radius:4px;padding:0 2px}.dark .bar b{background:#1a2538}.negative{border-radius:0 0 5px 5px}.negative b{top:auto;bottom:-22px}.zero,.line{position:absolute;width:100%;pointer-events:none}.zero{border-top:1px solid #8b98b0}.slot{z-index:1}
+@media(max-width:730px){nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}nav label,nav input,nav select{width:100%;min-width:0}nav input,nav select,td input{font-size:16px;min-height:43px}nav button{grid-column:1/-1}article:first-child{min-width:100%}article{min-width:122px;padding:14px}main,details{padding:14px}.slot small,.bar b{font-size:11px}.pair{gap:8px}td,th{padding:8px}}
+@media(max-width:370px){article{min-width:100%}nav input,nav select{font-size:14px;padding:5px 3px}header{gap:8px}header small{font-size:12px}}
+
+</style><body><script>try{document.documentElement.classList.toggle("dark",localStorage.getItem("hibi-light")==="0")}catch{}</script>
+<header><b><i>///</i> LINEWORK</b><small><a id="back" href="./#work">← HIBI portfolio</a></small></header>
+<h1>Production & margin</h1><p>Fictional factory data · EUR · Editable sample</p>
+<nav aria-label="Filter records"><label>Month<select id="month"><option value="">All months</option></select></label><label>From<input type="date" max="9999-12-31" id="start"></label><label>Through<input type="date" max="9999-12-31" id="end"></label><label>Target margin (%)<input type="number" min="0" max="100" id="goal" required step="0.1" value="25"></label><button id="reset">Reset demo</button></nav>
 <div role="alert" id="note"></div><section id="stats" aria-live="polite"></section>
-<main><div class="pair"><h2>Monthly profit margin</h2><small id="key"></small></div><div class="bars" id="chart"></div><div class="scroll"><table><thead><tr><th>Month</th><th>Revenue</th><th>Profit</th><th>Margin</th><th>vs target</th><th>Units / hr</th></tr></thead><tbody id="summary"></tbody></table></div></main>
-<details open><summary>Input records</summary><p>Change cost or hours to recalculate. The input list always shows all rows.</p><div class="scroll"><table><thead><tr><th>Date</th><th>Revenue €</th><th>Cost €</th><th>Units</th><th>Hours</th></tr></thead><tbody id="data"></tbody></table></div><br><div class="pair"><button id="add">+ Add record</button><button class="primary" id="csv">Export filtered CSV</button></div></details>
+<main id="monthly"><div class="pair"><h2>Monthly profit margin</h2><small id="key"></small></div><div class="scroll" aria-hidden="true"><div class="bars" id="chart"></div></div><div class="scroll" tabindex="0" role="region" aria-label="Monthly totals"><table aria-label="Profit and production by month"><thead><tr><th>Month</th><th>Revenue</th><th>Profit</th><th>Margin</th><th>vs target</th><th>Units / hr</th></tr></thead><tbody id="summary"></tbody></table></div></main>
+<details open><summary>Input records</summary><p>Edit values to recalculate. This table always shows every record.</p><div id="row-note"></div><div class="scroll" tabindex="0" role="region" aria-label="Edit records"><table aria-label="All input records"><thead><tr><th>Date</th><th>Revenue €</th><th>Cost €</th><th>Units</th><th>Hours</th><th>Action</th></tr></thead><tbody id="data"></tbody></table></div><br><div class="pair"><button id="add">+ Add record</button><button class="primary" id="csv">Export filtered CSV</button></div></details>
 <footer>Margin = total profit ÷ total revenue. Production rate = total units ÷ total hours. Variance is in percentage points (pp). Edits stay in this tab until reload. Only use sample data.</footer>
 <script>
-const $=id=>document.getElementById(id),eur=n=>'€'+n.toLocaleString('en-IE',{maximumFractionDigits:2}),pct=n=>n.toFixed(1)+'%',gap=n=>(n>0?'+':'')+n.toFixed(1)+' pp',nameOf=m=>new Date(m+'-01T12:00').toLocaleString('en-GB',{month:'short',year:'2-digit'});
+if(window.self!==window.top)document.getElementById("back").parentElement.hidden=true;
+const $=id=>document.getElementById(id),eur=n=>(n<0?'−€':'€')+Math.abs(n).toLocaleString('en-IE',{maximumFractionDigits:2}),pct=n=>n.toFixed(1)+'%',gap=n=>(n>0?'+':'')+n.toFixed(1)+' pp',nameOf=m=>new Date(m+'-01T12:00').toLocaleString('en-GB',{month:'short',year:'2-digit'});
 const initial=Array.from({length:12},(_,i)=>['2026-0'+(1+Math.floor(i/2))+'-'+(i%2?'24':'08'),[22000,18000,20000,24000,22000,28000,31000,29000,28000,32000,36000,34000][i],[17000,14000,15000,17000,16500,19000,24000,23000,20000,23500,24000,25000][i],800+i*40,80+i*2]);
-function row(a){let r=$('data').insertRow();a.forEach((v,i)=>{let t=document.createElement('input');t.type=i?'number':'date';t.value=v;t.setAttribute('aria-label',['Date','Revenue','Cost','Units','Hours'][i]+' row '+r.rowIndex);if(i){t.min=i==1||i==4?'0.01':'0';t.step=i==3?'1':'0.01'}t.required=true;r.insertCell().append(t)});let b=document.createElement('button');b.textContent='Remove';b.onclick=()=>{r.remove();draw()};r.insertCell().append(b)}
-function total(rows){let sum=i=>rows.reduce((s,r)=>s+r[i],0),rev=sum(1),profit=rev-sum(2);return {rev,profit,margin:profit/rev*100,rate:sum(3)/sum(4)}}
+function row(a){
+ const r=$('data').insertRow();
+ a.forEach((value,i)=>{
+  const field=document.createElement('input');
+  field.type=i?'number':'date';
+  field.value=value;
+  field.required=true;
+  if(i){
+   field.min=i===1||i===4?'0.01':'0';
+   field.step=i===3?'1':'0.01';
+  }else field.max='9999-12-31';
+  r.insertCell().append(field);
+ });
+ const remove=document.createElement('button');
+ remove.textContent='Remove';
+ remove.onclick=()=>{
+  const next=r.nextElementSibling||r.previousElementSibling;
+  r.remove();
+  draw();
+  (next?.querySelector('button')||$('add')).focus();
+ };
+ r.insertCell().append(remove);
+ return r;
+}
+function total(rows){
+ const sum=i=>rows.reduce((s,r)=>s+Math.round(r[i]*(i===3?1:100)),0);
+ const [revenue,cost,units,hours]=[1,2,3,4].map(sum);
+ if(![revenue,cost,units,hours].every(Number.isSafeInteger))return null;
+ return {rev:revenue/100,profit:(revenue-cost)/100,margin:(revenue-cost)/revenue*100,rate:units*100/hours};
+}
+const labels=['Date','Revenue','Cost','Units','Hours'];
 let selected=[];
+function readRows(){
+ let issue='';
+ const data=Array.from($('data').rows,(tr,index)=>{
+  const n=index+1;
+  tr.querySelector('button').setAttribute('aria-label','Remove row '+n);
+  return Array.from(tr.querySelectorAll('input'),(field,i)=>{
+   field.setAttribute('aria-label',labels[i]+' row '+n);
+   const value=i?field.valueAsNumber:field.value;
+   const valid=field.validity.valid&&(!i||Number.isSafeInteger(Math.round(value*(i===3?1:100))));
+   field.setAttribute('aria-invalid',String(!valid));
+   if(!valid&&!issue){
+    const hints=['Choose a valid date.','Enter a positive amount.','Enter zero or a positive amount.','Enter a whole number, zero or higher.','Enter a positive number.'];
+    const reason=field.validity.valid?'Use a smaller number.':field.validity.stepMismatch&&i!==3?'Use up to two decimal places.':hints[i];
+    issue='Row '+n+' · '+labels[i]+'. '+reason;
+   }
+   return value;
+  });
+ });
+ $('row-note').textContent=issue;
+ return {data,issue};
+}
 function draw(){
-let data=Array.from($('data').rows,r=>Array.from(r.querySelectorAll('input'),(x,i)=>i?x.valueAsNumber:x.value)),goal=$('goal').valueAsNumber,month=$('month').value;
-let months=[...new Set(data.map(r=>r[0].slice(0,7)).filter(m=>/^\d{4}-\d\d$/.test(m)))].sort();
-$('month').length=1;months.forEach(m=>$('month').add(new Option(nameOf(m),m)));if(months.includes(month))$('month').value=month;
-selected=data.filter(r=>r[0].startsWith($('month').value)&&r[0]>=$('start').value&&(!$('end').value||r[0]<=$('end').value));
-let invalid=document.querySelector('input:invalid')||!Number.isFinite(goal);
-$('note').textContent=invalid?'Check the date and values. Revenue and hours must be positive.':!selected.length?'No records for this period. Change the dates or reset.':'';
-$('csv').disabled=!!$('note').textContent;for(let id of ['stats','chart','summary','key'])$(id).replaceChildren();if($('csv').disabled)return;
-let a=total(selected);$('stats').innerHTML=[['Profit margin',pct(a.margin),gap(a.margin-goal)+' vs target'],['Revenue',eur(a.rev),eur(a.profit)+' profit'],['Production rate',a.rate.toFixed(2),'units per hour']].map(([l,v,n])=>'<article>'+l+'<strong>'+v+'</strong><span>'+n+'</span></article>').join('');
-let groups=months.map(m=>[m,selected.filter(r=>r[0].startsWith(m))]).filter(x=>x[1].length).map(([m,rs])=>[m,total(rs)]);
-let vals=groups.map(g=>g[1].margin),low=Math.min(0,...vals),hi=Math.max(35,goal,...vals)*1.16,level=v=>(v-low)/(hi-low)*100;
-$('key').textContent='Dashed line = '+pct(goal)+' target · Orange = below target';
-for(let [m,g] of groups){let miss=g.margin<goal;$('chart').insertAdjacentHTML('beforeend','<div class="bar '+(miss?'miss':'')+'" style="height:'+level(g.margin)+'%"><b>'+pct(g.margin)+'</b><small>'+nameOf(m).split(' ')[0]+'</small></div>');$('summary').insertAdjacentHTML('beforeend','<tr><td>'+nameOf(m)+'</td><td>'+eur(g.rev)+'</td><td>'+eur(g.profit)+'</td><td>'+pct(g.margin)+'</td><td class="'+(miss?'bad':'')+'">'+gap(g.margin-goal)+'</td><td>'+g.rate.toFixed(2)+'</td></tr>')}
-$('chart').insertAdjacentHTML('beforeend','<div class="line" style="bottom:'+level(goal)+'%"></div>')}
-$('reset').onclick=()=>{$('data').replaceChildren();initial.forEach(row);$('goal').value=25;$('month').value=$('start').value=$('end').value='';draw()};
-$('month').onchange=()=>{$('start').value=$('end').value='';draw()};for(let id of ['start','end'])$(id).onchange=()=>{$('month').value='';draw()};$('data').oninput=$('goal').oninput=draw;$('add').onclick=()=>{row(['2026-07-01',10000,7400,500,40]);$('month').onchange.call($('month'));$('month').value='';draw()};
-$('csv').onclick=()=>{let a=document.createElement('a');a.download='linework.csv';a.href=URL.createObjectURL(new Blob([['Date,Revenue EUR,Cost EUR,Units,Hours',...selected.map(r=>r.join(','))].join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};$('reset').click()
-</script></html>
+ const {data,issue}=readRows();
+ const goal=$('goal').valueAsNumber,month=$('month').value;
+ const months=[...new Set(data.map(r=>r[0].slice(0,7)).filter(m=>/^\d{4}-\d\d$/.test(m)))].sort();
+ $('month').length=1;
+ months.forEach(m=>$('month').add(new Option(nameOf(m),m)));
+ if(months.includes(month))$('month').value=month;
+ const from=$('start').value,to=$('end').value;
+ selected=data.filter(r=>r[0].startsWith($('month').value)&&r[0]>=from&&(!to||r[0]<=to));
+ const invalidDate=!$('start').validity.valid||!$('end').validity.valid;
+ const reversed=from&&to&&from>to;
+ const stats=selected.length?total(selected):null;
+ $('goal').setAttribute('aria-invalid',String(!$('goal').validity.valid));
+ $('end').setAttribute('aria-invalid',String(!!reversed||!$('end').validity.valid));
+ $('start').setAttribute('aria-invalid',String(!$('start').validity.valid));
+ $('note').textContent=issue||
+  (!$('goal').validity.valid?'Enter a target between 0% and 100% with up to one decimal place.':
+  invalidDate?'Complete the date or clear the field.':
+  reversed?'The start date must be on or before the end date.':
+  !data.length?'Add a record or reset the demo.':
+  !selected.length?'No records for this period. Change the dates or reset.':
+  !stats?'Totals exceed the supported precision. Use smaller values.':'');
+ $('csv').disabled=!!$('note').textContent;
+ for(const id of ['stats','chart','summary','key'])$(id).replaceChildren();
+ $('monthly').hidden=$('csv').disabled;
+ if($('csv').disabled)return;
+ const a=stats;
+ $('stats').innerHTML=[['Profit margin',pct(a.margin),gap(a.margin-goal)+' vs target'],['Revenue',eur(a.rev),eur(a.profit)+' profit'],['Production rate',a.rate.toFixed(2),'units per hour']].map(([l,v,n])=>'<article>'+l+'<strong>'+v+'</strong><span>'+n+'</span></article>').join('');
+ const groups=months.map(m=>[m,selected.filter(r=>r[0].startsWith(m))]).filter(x=>x[1].length).map(([m,rs])=>[m,total(rs)]);
+ const vals=groups.map(g=>g[1].margin),minimum=Math.min(0,...vals),hi=Math.max(35,goal,...vals)*1.16;
+ const low=minimum<0?minimum-(hi-minimum)*.17:0,level=v=>(v-low)/(hi-low)*100;
+ const years=new Set(groups.map(([m])=>m.slice(0,4)));
+ $('key').textContent='Dashed line = '+pct(goal)+' target · Orange = below target';
+ $('chart').style.minWidth=groups.length*(years.size>1?64:46)+'px';
+ for(const [m,g] of groups){
+  const miss=g.margin<goal,below=g.margin<0;
+  const height=Math.abs(level(g.margin)-level(0)),bottom=level(Math.min(g.margin,0));
+  const label=years.size>1?nameOf(m):nameOf(m).split(' ')[0];
+  $('chart').insertAdjacentHTML('beforeend','<div class="slot"><div class="bar '+(miss?'miss':'')+(below?' negative':'')+'" style="height:'+height+'%;bottom:'+bottom+'%"><b>'+pct(g.margin)+'</b></div><small>'+label+'</small></div>');
+  $('summary').insertAdjacentHTML('beforeend','<tr><td>'+nameOf(m)+'</td><td>'+eur(g.rev)+'</td><td>'+eur(g.profit)+'</td><td>'+pct(g.margin)+'</td><td class="'+(miss?'bad':'')+'">'+gap(g.margin-goal)+'</td><td>'+g.rate.toFixed(2)+'</td></tr>');
+ }
+ if(low<0)$('chart').insertAdjacentHTML('beforeend','<div class="zero" style="bottom:'+level(0)+'%"></div>');
+ $('chart').insertAdjacentHTML('beforeend','<div class="line" style="bottom:'+level(goal)+'%"></div>');
+}
+$('reset').onclick=()=>{
+ $('data').replaceChildren();
+ initial.forEach(row);
+ $('goal').value=25;
+ $('month').value=$('start').value=$('end').value='';
+ draw();
+};
+$('month').onchange=()=>{$('start').value=$('end').value='';draw()};
+for(const id of ['start','end'])$(id).oninput=()=>{$('month').value='';draw()};
+$('data').oninput=$('goal').oninput=draw;
+$('add').onclick=()=>{
+ const added=row(['2026-07-01',10000,7400,500,40]);
+ $('month').value=$('start').value=$('end').value='';
+ draw();
+ added.querySelector('input').focus();
+};
+
+$('csv').onclick=()=>{draw();if($('csv').disabled)return;let a=document.createElement('a');a.download='linework.csv';a.href=URL.createObjectURL(new Blob([['Date,Revenue EUR,Cost EUR,Units,Hours',...selected.map(r=>r.join(','))].join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};$('reset').click()
+</script></body></html>

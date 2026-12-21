@@ -31,7 +31,7 @@
     return path
   }
   const shapes=[0,1,2].map(crystal)
-  const guards = [...document.querySelectorAll('.top,.lead,.rail,.row,.card,#about,footer,#crystal-toggle')]
+  const guards = [...document.querySelectorAll('.top,.lead,.rail,.row,.card,#more,.engineering,#about,footer,.pf-count,#crystal-toggle')]
   const hero = document.querySelector('.hero')
   let width,height,flakes,rects,bounds,dirty=true,frame,last
   function resize(){
@@ -42,12 +42,12 @@
     canvas.height=Math.round(height*dpr)
     ctx.setTransform(dpr,0,0,dpr,0,0)
     ctx.lineCap='round'
-    const count=Math.min(82,Math.max(17,Math.round(width*height/23600)))
+    const count=Math.min(50,Math.max(12,Math.round(width*height/34000)))
     flakes=Array.from({length:count},(_,i)=>{
       const depth=Math.random()
       return {x:rand(0,width),y:rand(-16,height),phase:rand(0,tau),angle:rand(0,tau),
         spin:rand(.12,.48)*(i%2?1:-1),shape:shapes[i%3],
-        speed:18+depth*30,size:(.58+depth*.72)*(width<600?.83:1),opacity:.28+.47*depth}
+        speed:18+depth*30,size:(.58+depth*.72)*(width<600?.83:1),opacity:.19+.38*depth}
     })
     dirty=true
   }
@@ -75,6 +75,8 @@
       const fade=Math.min(1,(space-f.size*9)/18)
       if(fade<=0)continue
       const inHero=f.y>=bounds.top&&f.y<=bounds.bottom
+      // Keep the runner's face clear even on the narrow portrait crop.
+      if(inHero&&hero.dataset.scene==='run'&&f.y<bounds.top+bounds.height*.5&&f.x>width*.62&&f.x<width*.91)continue
       ctx.save()
       ctx.translate(f.x,f.y)
       ctx.rotate(f.angle)
