@@ -1,33 +1,36 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Find the same boxes promised twice. Check every serial number against three signed sample reports.">
-<title>Count Once · A supply evidence lab by HIBI</title>
+<title>Count Once · A supply evidence lab by IL LABS</title>
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com/hibi89/hibi89.github.io/9ab61b5ef9b6a7bcdcf939167db77e24d9f64dfd/count-once/peer/; object-src 'none'; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css?v=04"></head>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css?v=07"></head>
 <body><header><div class="logo"><svg viewBox="0 0 40 40" width="35" fill="none" stroke="currentColor" stroke-width="4"><rect x="3" y="4" width="22" height="22" rx="5"/><rect x="15" y="15" width="22" height="22" rx="5"/></svg>Count Once</div>
-<div class="nav"><a href="#evidence">Evidence</a><a href="#method">Method</a><span>HIBI / ON-AI</span></div></header>
-<main><div class="intro"><div><div class="tag"><i></i> SUPPLY REVIEW　 /　 DEMO 01</div>
-<h1>100 boxes promised.<br><em id="headline">How many exist?</em></h1></div>
-<div class="lead"><p>Two suppliers promised the same boxes. Ask about the count, conflicting claims or review status.</p><label for="question">Your question · processed in this browser</label>
-<input id="question" type="text" maxlength="120" autocomplete="off" spellcheck="false" placeholder="How many boxes are missing?">
+<div class="nav"><a href="#evidence">Evidence</a><a href="#method">Method</a><span>IL LABS / ON-AI</span></div></header>
+<main><div class="intro"><div><div class="tag"><i></i> SUPPLY REVIEW　 /　 LOT 08</div>
+<h1>100 boxes promised.<br><em id="headline">How many exist?</em></h1>
+<div id="finding" hidden><div class="flag"><strong id="verdict"></strong><span id="action"></span></div><div id="exceptions" aria-label="Inspect a range" role="group"></div></div></div>
+<div class="lead"><p>Check the count, trace a box or ask about review status.</p><label for="question">Your question · processed in this browser</label>
+<input id="question" type="text" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Who claimed box 37?">
 <button id="run" disabled>Run the agents <span>↗</span></button></div></div>
 <div class="cases" role="group" aria-label="Choose the evidence">
 <button data-n="0" aria-pressed="true">01　Original claims</button><button data-n="1">02　Add 24 boxes</button><button data-n="2">03　Fill the gap</button><button data-n="3">04　Amend the claim</button></div>
+<div id="unavailable" hidden><div role="alert"><strong>Review paused</strong><p id="failure"></p></div><button id="retry">Retry verification</button></div>
 <div class="grid" id="evidence"><article class="map"><div class="row"><h2>Serial map</h2><span class="tiny">LOT 08　/　001–100</span></div>
-<div id="cells" aria-label="100 numbered boxes"></div>
+<div id="cells" role="group" aria-label="100 numbered boxes"></div>
 <div class="legend"><span><i></i>One claim</span><span><i></i>Two claims</span><span><i></i>Missing</span></div>
 <div id="tip" aria-live="polite">Select a number to inspect its source.</div></article>
 <article class="decision"><div class="row"><h2>Review</h2><b id="badge">CHECKING</b></div>
 <div id="counts"></div><h3 id="story"></h3><p id="reason"></p>
 <div id="sources"></div><div id="evidenceNote" role="status">Checking signatures…</div></article></div>
+<section id="delta" hidden></section>
 <article id="report" hidden tabindex="-1"></article>
 <div id="method"><div class="tag">FIELD NOTES　 /　 01</div><h2>What if both agents agree?</h2>
 <div class="notes"><p>We gave one local Qwen3 4B model two roles in separate calls. Both reported 100 in the first case. Both recommended a hold. The serial map shows why their count was wrong.</p>
 <p>Try the third case. All 100 serials are present, yet 124 units are claimed. Filling a gap still leaves a double claim. Only the revised allocation resolves both problems.</p>
 <p>These are synthetic, signed reports. A signature checks who issued a report in this demo. It cannot prove that a physical box exists. This site has no payment or release capability.</p></div>
 <details><summary>Technical notes &amp; open files</summary><p>The Agentic Web runtime runs a Neuro SAN reviewer and auditor. A small local classifier learns from 33 example questions. It chooses what to check first. The tools calculate the counts and status. The Qwen answers are from a separate experiment. This demo does not call a remote language model.</p>
-<p>After a review, you can opt in to load a receiving policy from a second web origin. Both sites are maintained by HIBI. No independent company attests to these samples.</p>
+<p>After a review, you can opt in to load a receiving policy from a second web origin. Both sites are maintained by IL LABS. No independent company attests to these samples.</p>
 <button id="checks">Test runtime safeguards</button><p id="checkResult" role="status"></p>
 <a href="agent-manifest.json">Manifest ↗</a>　<a href="order_review.network.json">Network ↗</a>　<a href="reports.json">Signed data ↗</a>　<a href="LICENSE">Runtime license ↗</a>　<a href="OFL.txt">Type license ↗</a></details></div>
-<footer>HIBI　 /　 ON-AI　　·　　Synthetic evidence lab</footer></main><script type="module" src="main.js?v=04"></script></body></html>
+<footer>IL LABS　 /　 ON-AI　　·　　Synthetic evidence lab</footer></main><script type="module" src="main.js?v=07"></script></body></html>

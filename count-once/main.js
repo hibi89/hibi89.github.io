@@ -1,3 +1,5 @@
+import {brief,boxIndex,spans,rangeText} from './brief.js'
+import {compare,mount} from './delta.js'
 import {Engine} from './runtime/index.js'
 import {checkNetwork} from './plan.js?v=04'
 import {secondReview,safetyChecks} from './peer-check.js'
@@ -12,23 +14,74 @@ const story=[
  ['One claim for every serial.','B now claims 61–76. No serial appears twice. A human can now compare the revised sheets with the physical delivery.']]
 const trials=[[100,'HOLD',100,'HOLD'],[96,'HOLD',99,'HOLD'],[100,'HOLD',100,'CLEAR'],[100,'CLEAR',100,'CLEAR']]
 let state,bundle,selected
-const busy=value=>[...tabs,$('run'),$('question'),...$('cells').children].forEach(b=>b.disabled=value)
+const busy=value=>[...tabs,$('run'),$('question'),...$('cells').children,...$('exceptions').children].forEach(b=>b.disabled=value)
 $('question').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('run').click()}
 $('question').oninput=()=>{$('report').hidden=true}
 $('checks').onclick=async()=>{
  try{$('checkResult').textContent='Blocked as expected · '+(await safetyChecks(engine)).join(' · ')}
  catch(e){$('checkResult').textContent='Could not verify every safeguard. '+e.message}
 }
+function choose(i,jump=false){
+ const input=$('question')
+ if(/\d/.test(input.value)){
+  try{boxIndex(input.value);input.value=input.value.replace(/\d+/,String(i+1))}
+  catch{input.value='Who claimed box '+(i+1)+'?'}
+ }
+ pick(i)
+ $('report').hidden=true
+ if(jump){
+  $('cells').children[i].focus({preventScroll:true})
+  $('cells').scrollIntoView({block:'center'})
+ }
+}
 function pick(i){
  selected=i
+ $('question').placeholder='Who claimed box '+(i+1)+'?'
  const serial=state.slots[i]
  $('tip').textContent='Box '+String(i+1).padStart(3,'0')+'　·　'+(serial.length?'Claimed by '+serial.join(' and '):'No supplier has claimed this box.')
- Array.from($('cells').children).forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)))
+ Array.from($('cells').children).forEach((el,j)=>{el.tabIndex=j===i?0:-1;el.setAttribute('aria-pressed',String(j===i))})
+}
+$('cells').onkeydown=e=>{
+ if(!state||e.target.disabled)return
+ const next={ArrowLeft:selected-1,ArrowRight:selected+1,ArrowUp:selected-10,ArrowDown:selected+10,Home:0,End:99}
+ if(!Object.hasOwn(next,e.key))return
+ e.preventDefault()
+ choose(Math.max(0,Math.min(99,next[e.key])))
+ $('cells').children[selected].focus()
+ $('report').hidden=true
+}
+function fail(n,network=false){
+ clearEvidence()
+ $('headline').textContent='Evidence unavailable.'
+ $('badge').textContent='UNVERIFIED'
+ $('evidenceNote').textContent='No decision issued.'
+ $('unavailable').hidden=false
+ $('evidence').hidden=true
+ $('failure').textContent=network?'The agent network could not start. Reload to try again.':'Revision 0'+(n+1)+' could not be verified. Check the signed data and retry or choose another revision.'
+ $('retry').onclick=()=>network?location.reload():show(n)
+ tabs.forEach(b=>{b.disabled=network;b.setAttribute('aria-pressed','false')})
+}
+function clearEvidence(){
+ $('finding').hidden=true
+ for(const id of ['verdict','action','exceptions'])$(id).replaceChildren()
+ $('unavailable').hidden=true
+ $('report').hidden=true
+ publish(null);state=null;selected=null
+ $('delta').hidden=true;$('delta').replaceChildren()
+ for(const key of ['counts','story','reason','sources','cells','tip','report'])$(key).replaceChildren()
+ $('headline').textContent='Checking serials…'
+ $('badge').textContent='CHECKING';$('badge').className=''
+ $('evidenceNote').textContent='Checking signatures…'
 }
 async function show(n){
+ clearEvidence()
  busy(true);$('report').hidden=true
  try{
+  const response=await fetch('./reports.json',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(6500)})
+  if(!response.ok)throw Error('SOURCE')
+  bundle=await response.json()
   state=await examine(bundle,n);publish(state)
+  $('evidence').hidden=false
   const {distinct,missing,duplicates,slots,total}=state
   tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
   $('headline').textContent=distinct+' distinct serials.'
@@ -40,46 +93,40 @@ async function show(n){
    const b=document.createElement('button')
    b.textContent=i+1;b.className=['missing','one','two'][ids.length]
    b.setAttribute('aria-label','Box '+(i+1)+' '+(ids.join(' and ')||'missing'))
-   b.onclick=()=>{pick(i);$('report').hidden=true};return b
+   b.onclick=()=>choose(i);return b
   }))
-  pick([36,72,59,60][n])
+  brief(state,i=>choose(i,true))
+  const box=$('question').value.match(/(?:box|serial|number)\s*#?\s*(\d+)\b/i)
+  pick(box&&Number(box[1])>=1&&Number(box[1])<=100?Number(box[1])-1:[36,72,59,60][n])
   $('sources').innerHTML=state.claims.map(c=>'<div class="source">Supplier '+c.issuer+' <small>'+(c.range?'Serials '+c.range.join('–'):'No allocation')+'</small><span>'+(c.range?c.range[1]-c.range[0]+1:0)+'</span></div>').join('')
   $('evidenceNote').textContent='✓ 3 demo signatures verified · revision '+(n+1)
+  try{mount($('delta'),await compare(bundle,n))}catch{
+    $('delta').hidden=false
+    $('delta').textContent='Comparison unavailable. Check the signed reference.'
+  }
   busy(false)
- }catch{publish(null);$('badge').textContent='UNVERIFIED';$('evidenceNote').textContent='Check failed. Try a current browser with Ed25519 support.'}
+ }catch{fail(n)}
 }
 $('run').onclick=async()=>{
  busy(true);const r=$('report');r.hidden=false;r.textContent='Checking all three issuer sheets…'
  try{
-  const question=$('question').value.trim()
-  const nums=question.match(/\d+/g)||[]
-  if(nums.length){
-   if(nums.length!==1||!/(?:box|serial|number)\s*#?\s*\d+\b/i.test(question)||/[.\-]\d/.test(question)||Number(nums[0])<1||Number(nums[0])>100)throw Error('INVALID_BOX')
-   pick(Number(nums[0])-1)
-  }
+  const question=$('question').value.trim()||$('question').placeholder
+  const idx=boxIndex(question)
+  if(idx!==null)pick(idx)
   const evidence=await checkNetwork(engine,question)
   if(evidence.summary.distinct!==state.distinct||evidence.receipt.version!==state.revision||evidence.order.length!==4)throw Error()
   const {distinct,duplicates,missing,claimed}=evidence.summary
   const reports=evidence.reports
   const serial=selected+1
   const owners=reports.filter(c=>c.range&&serial>=c.range[0]&&serial<=c.range[1]).map(c=>c.issuer)
-  if(reports.length!==3||claimed!==state.total||duplicates!==state.duplicates||missing!==state.missing||
+  if(reports.length!==3||JSON.stringify(reports)!==JSON.stringify(state.claims)||claimed!==state.total||duplicates!==state.duplicates||missing!==state.missing||
      owners.join()!==state.slots[selected].join()||evidence.receipt.status!==(missing||duplicates?'HELD':'READY FOR HUMAN REVIEW'))throw Error()
   const [a,b,c,d]=trials[state.revision-1]
   const agreed=a===c&&b===d
   r.replaceChildren()
   const line=(tag,copy)=>{const el=document.createElement(tag);el.textContent=copy;r.append(el)}
-  const ranges=qty=>{
-    const groups=[]
-    state.slots.forEach((claims,i)=>{
-      if(claims.length!==qty)return
-      const last=groups.at(-1)
-      if(last&&last[1]===i)last[1]++
-      else groups.push([i+1,i+1])
-    })
-    return groups.map(([a,b])=>a===b?a:a+'–'+b).join(', ')
-  }
-  line('h2',evidence.intent==='receipt'?evidence.receipt.status:evidence.intent==='overlap'?
+  const ranges=qty=>spans(state.slots,qty).map(rangeText).join(', ')
+  line('h2',idx!==null?'Box '+serial+' · '+(owners.length===0?'Unclaimed':owners.length===1?'One claim':'Competing claims'):evidence.intent==='receipt'?evidence.receipt.status:evidence.intent==='overlap'?
    (duplicates?'Repeated serials · '+ranges(2):'No competing claims'):
    (missing?'Missing serials · '+ranges(0):'All 100 serials are covered'))
   line('p','Box '+serial+' · '+(owners.length?'Claimed by '+owners.join(' and '):'Missing from every sheet')+'. The auditor counted '+distinct+' distinct serials across three verified sheets.')
@@ -90,12 +137,13 @@ $('run').onclick=async()=>{
   line('p','Saved answers from two prompts to the same Qwen3 4B model.')
   const steps={auditor:'Auditor',website_read_sources:'Read sheets',website_check_allocation:'Count serials',website_get_receipt:'Check status'}
   line('p','Live route · Reviewer → '+evidence.order.map(step=>steps[step]).join(' → '))
+  const snapshot=JSON.stringify({synthetic:true,selected:serial,owners,summary:evidence.summary,receipt:evidence.receipt,toolOrder:evidence.order,keys:bundle.keys,reports:bundle.cases[state.revision-1]},null,2)
   const save=document.createElement('button')
   save.textContent='Save evidence (.json)'
   save.onclick=()=>{
    const link=document.createElement('a')
-   const file=new Blob([JSON.stringify({synthetic:true,selected:serial,owners,summary:evidence.summary,receipt:evidence.receipt,toolOrder:evidence.order,keys:bundle.keys,reports:bundle.cases[state.revision-1]},null,2)],{type:'application/json'})
-   link.href=URL.createObjectURL(file);link.download='sample-08-r'+state.revision+'.json';link.click()
+   const file=new Blob([snapshot],{type:'application/json'})
+   link.href=URL.createObjectURL(file);link.download='sample-08-r'+evidence.receipt.version+'.json';link.click()
    setTimeout(()=>URL.revokeObjectURL(link.href),5000)
   }
   r.append(save)
@@ -126,8 +174,8 @@ $('run').onclick=async()=>{
 tabs.forEach((b,i)=>b.onclick=()=>show(i))
 busy(true)
 try{
- bundle=await (await fetch('./reports.json')).json()
+
   await engine.loadTop()
   if(engine.top.network.name!=='order_review'||engine.top.network.findFrontMan()!=='reviewer')throw Error('NETWORK_MISMATCH')
  await show(0)
-}catch{$('evidenceNote').textContent='The agent network is unavailable. Refresh to retry.'}
+}catch{fail(0,true)}
