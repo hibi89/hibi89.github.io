@@ -42,3 +42,11 @@ h1{font-size:clamp(40px,4.85vw,68px)}
 @media(max-width:900px){.intro{align-items:start;gap:14px;padding:24px 0 18px}.lead{max-width:none;width:100%}.lead>p{display:none}.lead label{margin-top:0}#finding{margin-top:14px}#run{margin-top:6px}#question{margin-bottom:8px}}
 @media(max-width:540px){h1{font-size:10vw}.tag{margin-bottom:8px}.flag{gap:4px 10px}#action{width:100%;font-size:14px}#exceptions button{font-size:13px;padding:7px 9px}#run{width:100%;justify-content:space-between;border-radius:10px;padding:12px 14px}}
 @media(max-width:360px){#exceptions button{font-size:12px;padding:6px 7px}}
+#finding #evidenceNote{display:block;margin:6px 0 0;font-size:14px;color:#315347;text-wrap:balance}
+#report[data-kind=held],#report[data-kind=notice]{background:#fff7eb;color:#502f17;border:1px solid #bf9662}
+#report[data-kind=held] :is(p,h2,h3,summary),#report[data-kind=notice] p{color:#502f17}
+#report[data-kind=review]{background:#e7f7ed;color:#153e31}
+#report[data-kind=review] :is(p,h2,h3,summary){color:#153e31}
+#delta>p:last-child{font-weight:650;font-size:14px}
+@media(max-width:440px){#cells{grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}#cells button{min-height:32px;font-size:13px;padding:0}#finding #evidenceNote{font-size:13px}}
+@media(max-width:365px){#cells{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#cells button{min-height:40px;font-size:15px}}
